@@ -10,7 +10,6 @@ export default function Dashboard() {
             localStorage.removeItem("sessionId");
             router.visit('/login');
         } catch (error) {
-            // Session သက်တမ်းကုန်လို့ Token Error တက်ရင်တောင် LocalStorage ရှင်းပြီး Login ကို ပို့ပေးမယ်
             localStorage.removeItem("user");
             localStorage.removeItem("sessionId");
             router.visit('/login');
