@@ -1,5 +1,6 @@
 import Button from '@/Components/Button';
 import { router } from '@inertiajs/react';
+import { route } from "ziggy-js";
 
 export default function Dashboard() {
 
@@ -10,7 +11,6 @@ export default function Dashboard() {
             localStorage.removeItem("sessionId");
             router.visit('/login');
         } catch (error) {
-            // Session သက်တမ်းကုန်လို့ Token Error တက်ရင်တောင် LocalStorage ရှင်းပြီး Login ကို ပို့ပေးမယ်
             localStorage.removeItem("user");
             localStorage.removeItem("sessionId");
             router.visit('/login');
@@ -21,6 +21,10 @@ export default function Dashboard() {
         <>
             <h1>Hello Generation</h1>
             <Button onClick={logout}>Logout</Button>
+            <a href={route('inventory')}
+                target="_blank" rel="noopener noreferrer">
+                <span>Inventory</span>
+            </a>
         </>
     )
 
