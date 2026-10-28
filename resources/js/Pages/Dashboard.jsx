@@ -21,10 +21,6 @@ export default function Dashboard() {
         <>
             <h1>Hello Generation</h1>
             <Button onClick={logout}>Logout</Button>
-            <a href={route('inventory')}
-                target="_blank" rel="noopener noreferrer">
-                <span>Inventory</span>
-            </a>
         </>
     )
 
