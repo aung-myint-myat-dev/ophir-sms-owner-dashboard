@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -15,11 +16,15 @@ Route::get('/login', function () {
     }
 })->name('login');
 
-Route::middleware(['auth'])->group(function(){
+Route::middleware('auth')->group(function(){
     Route::get('/dashboard',function(){
         return inertia('Dashboard');
     })->name('dashboard');
     Route::post('/logout',[UserController::class,'logout'])->name('logout');
+
+    Route::controller(InventoryController::class)->group(function(){
+        Route::get('/inventory','index')->name('inventory');
+    });
 });
 
 

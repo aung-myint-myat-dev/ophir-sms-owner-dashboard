@@ -28,9 +28,13 @@ class UserController extends Controller
             return sendResponse(null,404,'User is not registered');
         }
 
+
+
         if(!Hash::check($request->password,$user->password)){
             return sendResponse(null,401,'Password not match');
         }
+        
+
         Auth::login($user);
         $request->session()->regenerate();
 
