@@ -6,7 +6,7 @@ export default function Footer() {
     <footer>
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-4 text-sm text-gray-600 sm:flex-row">
         <div className="flex items-center gap-2">
-             <img src={logo} alt="Ophir IT Solutions logo" className="h-8 w-auto" />
+          <img src={logo} alt="Ophir IT Solutions logo" className="h-8 w-auto" />
           <p>© {new Date().getFullYear()} Ophir IT Solutions.</p>
         </div>
         <a
