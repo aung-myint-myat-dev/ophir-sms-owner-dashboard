@@ -9,7 +9,7 @@ const modules = [
     title: 'Inventory System',
     status: 'buy',
     icon: LuPackage,
-    href: route('inventory'),
+    href: 'https://app2.mmmdev.online',
     features: [
       'Stock Tracking',
       'Product / Category',
