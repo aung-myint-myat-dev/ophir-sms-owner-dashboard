@@ -15,12 +15,7 @@ Route::get('/login', function () {
     }
 })->name('login');
 
-Route::redirect('/admin','admin_login');
-Route::get('/admin_login',function(){
-    return Inertia::render('AdminLogin');
-})->name('admin_login');
-
-Route::middleware('auth')->group(function(){
+Route::middleware(['auth'])->group(function(){
     Route::get('/dashboard',function(){
         return inertia('Dashboard');
     })->name('dashboard');
