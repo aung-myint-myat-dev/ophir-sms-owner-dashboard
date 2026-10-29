@@ -64,7 +64,7 @@ function PasswordField({
 }
 
 export default function Login() {
-    const [mode, setMode] = useState("login"); 
+    const [mode, setMode] = useState("login");
     const [form, setForm] = useState({
         email: "",
         password: "",
@@ -115,25 +115,25 @@ export default function Login() {
         }
     };
 
-    // const handleChangePassword = async () => {
-    //     if (form.password !== form.password_confirmation) {
-    //         setError("Passwords do not match.");
-    //         return;
-    //     }
-    //     const response = await axios.post("/change-password", {
-    //         email: form.email,
-    //         password: form.password,
-    //         password_confirmation: form.password_confirmation,
-    //     });
-    //     if (response.data.status == 404 || response.data.status == 401) {
-    //         setError(response.data.message);
-    //     } else {
-    //         setSuccess(
-    //             response.data.message || "Password changed successfully.",
-    //         );
-    //         setTimeout(switchMode, 1500);
-    //     }
-    // };
+    const handleChangePassword = async () => {
+        if (form.password !== form.password_confirmation) {
+            setError("Passwords do not match.");
+            return;
+        }
+        const response = await axios.post("/change_password", {
+            email: form.email,
+            password: form.password,
+            password_confirmation: form.password_confirmation,
+        });
+        if (response.data.status == 404 || response.data.status == 401) {
+            setError(response.data.message);
+        } else {
+            setSuccess(
+                response.data.message || "Password changed successfully.",
+            );
+            setTimeout(switchMode, 1500);
+        }
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();

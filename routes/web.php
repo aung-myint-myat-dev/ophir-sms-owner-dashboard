@@ -30,4 +30,5 @@ Route::middleware('auth')->group(function(){
 
 Route::controller(UserController::class)->group(function(){
     Route::post('/login','login')->name('login');
+    Route::post('/change_password','change_password')->name('change_password');
 });
