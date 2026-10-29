@@ -9,6 +9,7 @@ import {
     LuSave,
 } from "react-icons/lu";
 import { router } from "@inertiajs/react";
+import logo from "../Assets/logo.png"
 
 const inputClass =
     "h-14 w-full rounded-2xl border border-white/25 bg-[#059669]/40 text-[15px] font-medium text-white caret-white placeholder-white/50 outline-none transition focus:border-yellow-300/70 focus:ring-2 focus:ring-yellow-300/30 autofill:shadow-[inset_0_0_0_1000px_#047857] autofill:[-webkit-text-fill-color:#fff]";
@@ -153,14 +154,10 @@ export default function Login() {
     return (
         <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#064e3b_0%,#047857_55%,#10b981_100%)] px-4 font-quicksand">
             <div className="relative w-full max-w-[552px]">
-                <div className="mb-9 text-center">
-                    {isChange ? (
-                        <LuKeyRound className="mx-auto mb-5 h-16 w-16 animate-icon-float text-yellow-300 drop-shadow-[0_4px_12px_rgba(0,0,0,0.25)]" />
-                    ) : (
-                        <LuUserCheck className="mx-auto mb-5 h-16 w-16 animate-icon-float text-yellow-300 drop-shadow-[0_4px_12px_rgba(0,0,0,0.25)]" />
-                    )}
+                <div className="mb-6 text-center">
+                    <img src={logo} alt="Ophir IT Solutions logo" className="h-16 inline-block " />
                     <h1 className="text-[2.5rem] font-bold leading-tight text-amber-200 drop-shadow-[0_2px_6px_rgba(0,0,0,0.3)]">
-                        {isChange ? "Change Password" : "Welcome Back"}
+                        Ophir Business Management
                     </h1>
                     <p className="mt-1 text-sm font-medium text-white/90">
                         {isChange
