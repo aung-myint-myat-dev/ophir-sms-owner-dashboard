@@ -28,12 +28,9 @@ class UserController extends Controller
             return sendResponse(null,404,'User is not registered');
         }
 
-
-
         if(!Hash::check($request->password,$user->password)){
             return sendResponse(null,401,'Password not match');
         }
-        
 
         Auth::login($user);
         $request->session()->regenerate();
@@ -53,5 +50,25 @@ class UserController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
         return sendResponse(null,200,"Logout successfully");
+    }
+
+    public function change_password(Request $request)
+    {
+        $request->validate([
+            'email' => 'required|email',
+            'password' => 'required|string'
+        ]);
+
+        $user = $this->user
+                    ->where('email',$request->email)
+                    ->first();
+
+        if(!$user){
+            return sendResponse(null,404,"User is not registered");
+        }
+        $user->password = Hash::make($request->password);
+        $user->save();
+
+        return sendResponse($user,200,"Password Changed successfully!");
     }
 }
