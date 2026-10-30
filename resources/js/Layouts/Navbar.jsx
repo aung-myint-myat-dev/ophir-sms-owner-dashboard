@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { router } from "@inertiajs/react";
 import { LuChevronDown, LuSettings, LuLogOut } from "react-icons/lu";
-import { boy, girl, kzgLogo } from "../Assets";
+import { boy, girl, kzgLogo } from "../Assets/Index";
 
 const getStoredUser = () => {
   try {
