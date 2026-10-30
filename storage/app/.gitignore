@@ -3,4 +3,5 @@
 !public/
 !.gitignore
 
+private/private.pem
 

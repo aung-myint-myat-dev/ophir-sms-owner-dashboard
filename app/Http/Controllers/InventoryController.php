@@ -41,26 +41,35 @@ class InventoryController extends Controller
             'exp' => now()->addHour()->timestamp
         ];
 
+
+
         $encodeHeader = $this->base64UrlEncode(json_encode($header));
         $encodePayload = $this->base64UrlEncode(json_encode($payload));
 
         $singingInput = $encodeHeader.'.'.$encodePayload;
 
-        $privateKeyPem = storage_path('app/private/private.pem');
+        $privateKey = storage_path('app/private/private.pem');
+        if(!file_exists($privateKey)){
+            abort(500,'Private key not found');
+        }
+        $privateKeyPem = file_get_contents($privateKey);
         $passphrase = 'b109f3bbbc244eb82441917ed06d618b9008dd09b3befd1b5e07394c706a';
         $privateKeyResource = openssl_pkey_get_private($privateKeyPem,$passphrase);
         if(!$privateKeyResource){
             abort(500, 'Failed to load private key. Check passphrase or key format.');
         }
 
+
         $signature = '';
-        $success = openssl_sign($singingInput,$signature,$privateKeyResource);
+        $success = openssl_sign($singingInput,$signature,$privateKeyResource,OPENSSL_ALGO_SHA256);
         if(!$success){
             abort(500, 'Failed to sign JWT');
         }
 
         $encodeSignature = $this->base64UrlEncode($signature);
         $jwtToken = $singingInput.'.'.$encodeSignature;
+
+        dd($jwtToken);
 
         $baseUrl = rtrim(config('services.inventory.url'),'/');
         $inventoryUrl = $baseUrl.'?token='.urlencode($jwtToken);
