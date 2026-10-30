@@ -66,8 +66,6 @@ class InventoryController extends Controller
         $encodeSignature = $this->base64UrlEncode($signature);
         $jwtToken = $singingInput.'.'.$encodeSignature;
 
-        dd($jwtToken);
-
         $baseUrl = rtrim(config('services.inventory.url'),'/');
         $inventoryUrl = $baseUrl.'?token='.urlencode($jwtToken);
 
