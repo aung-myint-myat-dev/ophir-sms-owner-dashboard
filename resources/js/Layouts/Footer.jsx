@@ -1,5 +1,5 @@
 import { FiPhoneCall, FiBriefcase } from 'react-icons/fi'
-import logo from "../Assets/logo.png"
+import {logo} from "../Assets";
 
 export default function Footer() {
   return (
