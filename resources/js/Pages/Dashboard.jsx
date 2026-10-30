@@ -5,7 +5,7 @@ import Layout from "../Layouts/Layout"
 
 const modules = [
   {
-    key: 'inventory',
+    id: 'inventory',
     title: 'Inventory System',
     status: 'buy',
     icon: LuPackage,
@@ -24,7 +24,7 @@ const modules = [
     ],
   },
   {
-    key: 'hr',
+    id: 'hr',
     title: 'HR System',
     status: 'not_buy',
     icon: LuUsers,
@@ -42,7 +42,7 @@ const modules = [
     ],
   },
   {
-    key: 'pos',
+    id: 'pos',
     title: 'Point of Sales System',
     status: 'not_buy',
     icon: LuShoppingCart,
@@ -60,7 +60,7 @@ const modules = [
     ],
   },
   {
-    key: 'accounting',
+    id: 'accounting',
     title: 'Accounting System',
     status: 'not_buy',
     icon: LuCalculator,
@@ -164,7 +164,7 @@ export default function Dashboard() {
       <section>
         <div className="grid gap-x-5 gap-y-14 pt-14 sm:grid-cols-2 lg:grid-cols-4">
           {modules.map((m) => (
-            <ModuleCard key={m.key} {...m} />
+            <ModuleCard key={m.id} {...m} />
           ))}
         </div>
       </section>
