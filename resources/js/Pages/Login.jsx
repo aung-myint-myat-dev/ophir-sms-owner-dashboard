@@ -9,7 +9,7 @@ import {
     LuSave,
 } from "react-icons/lu";
 import { router } from "@inertiajs/react";
-import {logo} from "../Assets"
+import {logo} from "../Assets/Index"
 
 const inputClass =
     "h-14 w-full rounded-2xl border border-white/25 bg-[#059669]/40 text-[15px] font-medium text-white caret-white placeholder-white/50 outline-none transition focus:border-yellow-300/70 focus:ring-2 focus:ring-yellow-300/30 autofill:shadow-[inset_0_0_0_1000px_#047857] autofill:[-webkit-text-fill-color:#fff]";
