@@ -4,4 +4,4 @@
 !.gitignore
 
 private/private.pem
-
+private/public.key

@@ -9,7 +9,8 @@ class Company extends Model
     protected $fillable = [
         'package_id',
         'company_name',
-        'phone_no'
+        'phone_no',
+        'no_of_branches'
     ];
 
     public function package(){

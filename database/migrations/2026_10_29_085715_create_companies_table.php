@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('package_id')->constrained('packages')->restrictedOnDelete();
             $table->string('company_name');
             $table->string('phone_no');
+            $table->integer('no_of_branches')->default(0);
             $table->timestamps();
         });
     }

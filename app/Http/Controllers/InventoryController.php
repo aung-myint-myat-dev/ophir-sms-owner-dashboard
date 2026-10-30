@@ -35,13 +35,11 @@ class InventoryController extends Controller
             'role' => $user->role,
             'company_id' => $user->company_id,
             'company_name' => $user->company?->company_name,
-            'package_id' => $user->company?->package_id,
             'package_name' => $user->company?->package?->package_name,
+            'total_branches' => $user->company?->no_of_branches,
             'secret' => 'l4NlKSY3c',
             'exp' => now()->addHour()->timestamp
         ];
-
-
 
         $encodeHeader = $this->base64UrlEncode(json_encode($header));
         $encodePayload = $this->base64UrlEncode(json_encode($payload));
@@ -58,7 +56,6 @@ class InventoryController extends Controller
         if(!$privateKeyResource){
             abort(500, 'Failed to load private key. Check passphrase or key format.');
         }
-
 
         $signature = '';
         $success = openssl_sign($singingInput,$signature,$privateKeyResource,OPENSSL_ALGO_SHA256);
