@@ -35,7 +35,7 @@ return [
         ],
     ],
     'inventory' => [
-        'url' => env('INVENTORY_URL','https://app2.mmmdev.online'),
+        'url' => env('INVENTORY_URL'),
     ],
 
 ];
