@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import { router } from "@inertiajs/react";
 import { LuChevronDown, LuSettings, LuLogOut } from "react-icons/lu";
-import boy from "../Assets/boy.png";
-import girl from "../Assets/girl.png";
+import { boy, girl, kzgLogo } from "../Assets";
 
 const getStoredUser = () => {
   try {
@@ -51,10 +50,11 @@ export default function Navbar() {
     <header className="sticky top-0 z-30 border-b border-gray-200 bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-green-800 font-bold text-white">
-            G
-          </div>
-          <span className="text-lg font-semibold text-gray-900">Golden Star</span>
+          {/* <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-green-800 font-bold text-white">
+            KZG
+          </div> */}
+          <img src={kzgLogo} alt="Ophir IT Solutions logo" className="h-10 w-auto" />
+          <span className="text-lg font-semibold text-lg text-gray-900">ကိုဇော်ကြီး ကားအလိုင်းမင်းချိန် နှင့် ကားအောက်ပိုင်းပြုပြင်ရေး</span>
         </div>
 
         <div className="relative" ref={ref}>
