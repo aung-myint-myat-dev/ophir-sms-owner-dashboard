@@ -21,6 +21,7 @@ class UserController extends Controller
         ]);
 
         $user = $this->user
+                    ->with('company')
                     ->where('email',$request->email)
                     ->first();
 

@@ -54,7 +54,7 @@ export default function Navbar() {
             KZG
           </div> */}
           <img src={kzgLogo} alt="Ophir IT Solutions logo" className="h-10 w-auto" />
-          <span className="text-lg font-semibold text-lg text-gray-900">ကိုဇော်ကြီး ကားအလိုင်းမင်းချိန် နှင့် ကားအောက်ပိုင်းပြုပြင်ရေး</span>
+          <span className="text-lg font-semibold text-lg text-gray-900">{user.company.company_name}</span>
         </div>
 
         <div className="relative" ref={ref}>
