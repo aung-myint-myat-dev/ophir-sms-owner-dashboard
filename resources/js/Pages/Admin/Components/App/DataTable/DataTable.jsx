@@ -45,7 +45,7 @@ export default function DataTable({ columns, data, children, searchKey = '', fil
                 {headerGroup.headers.map((header) => (
                   <th
                     key={header.id}
-                    className="h-[36px] px-4 text-xs font-semibold uppercase tracking-wide text-muted-foreground"
+                    className="h-[46px] px-4 text-sm font-semibold uppercase tracking-wide text-muted-foreground"
                   >
                     {header.isPlaceholder ? null : (
                       <table.FlexRender header={header} />
@@ -67,7 +67,7 @@ export default function DataTable({ columns, data, children, searchKey = '', fil
                   {row.getAllCells().map((cell) => (
                     <td
                       key={cell.id}
-                      className="h-[36px] px-4 text-[13px] text-card-foreground"
+                      className="h-[46px] px-4 text-sm text-card-foreground"
                     >
                       <table.FlexRender cell={cell} />
                     </td>

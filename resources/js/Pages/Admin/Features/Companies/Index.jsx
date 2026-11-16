@@ -1,6 +1,4 @@
-import { BiPlus, BiSearch } from "react-icons/bi";
 import PageHeader from "../../Components/App/PageHeader";
-import Button from "../../Components/Ui/Button";
 import AdminLayout from "../../Layouts/AdminLayout";
 import { columns } from "./Components/DataTable/Columns";
 import DataTable from "../../Components/App/DataTable/DataTable";
@@ -9,9 +7,11 @@ import Create from "./Create";
 import DeleteConfirmationModal from "../../Components/DeleteConfirmationModal";
 import Edit from "./Edit";
 import useDeleteConfirmation from "../../Hooks/use-delete-confirmation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
 
 export default function Index() {
+  const { setBreadcrumbs } = useBreadcurmbs()
   const [selectedCompanyId, setSelectedCompanyId] = useState(null)
   const { confirm, options, handleClose, isOpen } = useDeleteConfirmation();
 
@@ -34,8 +34,17 @@ export default function Index() {
   const handleEdit = async (id) => {
     setSelectedCompanyId(id);
   }
+
+  // Breadcrumb Setup
+  useEffect(() => {
+    setBreadcrumbs([
+      { label: "Companies" }
+    ])
+
+    return () => setBreadcrumbs([])
+  }, [setBreadcrumbs])
   return (
-    <AdminLayout>
+    <>
       <PageHeader title="Companies" description="Views your companies here.">
       </PageHeader>
       <div className="mt-6">
@@ -63,6 +72,8 @@ export default function Index() {
         onClose={() => setSelectedCompanyId(null)}
         onUpdate={console.log('hello')}
       />
-    </AdminLayout>
+    </>
   )
 }
+
+Index.layout = (page) => <AdminLayout>{page}</AdminLayout>

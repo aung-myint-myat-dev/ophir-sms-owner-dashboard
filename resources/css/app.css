@@ -28,7 +28,7 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
+/* :root {
   color-scheme: light;
 
   --background: 248 250 252;
@@ -120,7 +120,103 @@
   --sidebar-accent-foreground: 248 250 252;
   --sidebar-border: 51 65 85;
   --sidebar-ring: 148 163 184;
+} */
+
+
+:root {
+  color-scheme: light;
+
+  --background: 248 251 252;
+  --foreground: 19 41 61;
+
+  --card: 255 255 255;
+  --card-foreground: 19 41 61;
+
+  --popover: 255 255 255;
+  --popover-foreground: 19 41 61;
+
+  --primary: 0 100 148;
+  --primary-foreground: 255 255 255;
+
+  --secondary: 226 238 242;
+  --secondary-foreground: 19 41 61;
+
+  --muted: 238 244 246;
+  --muted-foreground: 100 121 134;
+
+  --accent: 224 240 247;
+  --accent-foreground: 0 100 148;
+
+  --destructive: 220 38 38;
+  --destructive-foreground: 255 255 255;
+
+  --border: 218 230 235;
+  --input: 218 230 235;
+  --ring: 27 152 224;
+
+  --chart-1: 19 41 61;
+  --chart-2: 0 100 148;
+  --chart-3: 36 123 160;
+  --chart-4: 27 152 224;
+  --chart-5: 232 241 242;
+
+  --sidebar-background: 255 255 255;
+  --sidebar-foreground: 19 41 61;
+  --sidebar-primary: 0 100 148;
+  --sidebar-primary-foreground: 255 255 255;
+  --sidebar-accent: 226 238 242;
+  --sidebar-accent-foreground: 19 41 61;
+  --sidebar-border: 218 230 235;
+  --sidebar-ring: 27 152 224;
 }
+
+.dark {
+  color-scheme: dark;
+
+  --background: 12 27 40;
+  --foreground: 232 241 242;
+
+  --card: 19 41 61;
+  --card-foreground: 232 241 242;
+
+  --popover: 19 41 61;
+  --popover-foreground: 232 241 242;
+
+  --primary: 27 152 224;
+  --primary-foreground: 255 255 255;
+
+  --secondary: 31 65 87;
+  --secondary-foreground: 232 241 242;
+
+  --muted: 31 65 87;
+  --muted-foreground: 164 188 199;
+
+  --accent: 36 78 103;
+  --accent-foreground: 232 241 242;
+
+  --destructive: 239 68 68;
+  --destructive-foreground: 255 255 255;
+
+  --border: 43 75 94;
+  --input: 43 75 94;
+  --ring: 36 123 160;
+
+  --chart-1: 232 241 242;
+  --chart-2: 27 152 224;
+  --chart-3: 36 123 160;
+  --chart-4: 0 100 148;
+  --chart-5: 19 41 61;
+
+  --sidebar-background: 19 41 61;
+  --sidebar-foreground: 232 241 242;
+  --sidebar-primary: 27 152 224;
+  --sidebar-primary-foreground: 255 255 255;
+  --sidebar-accent: 31 65 87;
+  --sidebar-accent-foreground: 232 241 242;
+  --sidebar-border: 43 75 94;
+  --sidebar-ring: 36 123 160;
+}
+
 
 @layer base {
   * {

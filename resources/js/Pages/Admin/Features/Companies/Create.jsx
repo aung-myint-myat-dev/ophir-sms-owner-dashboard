@@ -1,13 +1,22 @@
 import { useState } from "react";
 import Button from "../../Components/Ui/Button";
 import Modal from "../../Components/Ui/Modal";
-import { BiPlus } from "react-icons/bi";
+import { BiMinus, BiPlus } from "react-icons/bi";
 import Field from "../../Components/Ui/Field";
 import Input from "../../Components/Ui/Input";
 import Textarea from "../../Components/Ui/Textarea";
 
 export default function Create() {
   const [open, setOpen] = useState(false);
+  const [branchCount, setBranchCount] = useState(1);
+
+  const handleIncreaseBranchCount = () => {
+    setBranchCount((prev) => prev + 1);
+  }
+
+  const handleDecreaseBranchCount = () => {
+    setBranchCount((prev) => Math.max(prev - 1, 1))
+  }
   return (
     <>
       <Button onClick={() => setOpen(true)} icon={BiPlus}>
@@ -69,6 +78,31 @@ export default function Create() {
           >
             <Textarea id="address" name="address" placeholder="Enter company address." />
           </Field>
+
+
+          <div className="grid grid-cols-2 gap-4">
+            <Field
+              label="Branch"
+              htmlFor="branch"
+            >
+              <div className="flex gap-2">
+                <Button onClick={handleDecreaseBranchCount} variant="outline">
+                  <BiMinus />
+                </Button>
+                <Input id="branch" name="branch" placeholder="Enter branch." type="number" min="0" value={branchCount} className="text-center" />
+                <Button onClick={handleIncreaseBranchCount} variant="outline">
+                  <BiPlus />
+                </Button>
+              </div>
+            </Field>
+
+            <Field
+              label="Price"
+              htmlFor="price"
+            >
+              <Input disabled={branchCount === 1} id="price" name="price" placeholder="Enter price." />
+            </Field>
+          </div>
         </div>
       </Modal>
     </>

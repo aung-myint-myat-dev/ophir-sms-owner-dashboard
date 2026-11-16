@@ -3,7 +3,7 @@ export default function Input({
   className = "",
   leftIcon: LeftIcon,
   rightIcon: RightIcon,
-  placeholder = "Placeholder",
+  placeholder = "",
   error,
   ...props
 }) {
@@ -13,7 +13,7 @@ export default function Input({
         className={`
           flex items-center gap-2
           w-full rounded-lg border
-          bg-card px-[16px] h-[32px] shadow-xs
+          bg-card px-[16px] h-[40px] shadow-xs
           transition-colors duration-200
           focus-within:ring-1 focus-within:ring-ring
           ring-offset-1

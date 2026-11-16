@@ -9,9 +9,11 @@ import Create from "./Create";
 import useDeleteConfirmation from "../../Hooks/use-delete-confirmation";
 import DeleteConfirmationModal from "../../Components/DeleteConfirmationModal";
 import Edit from "./Edit";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
 
 export default function Index() {
+  const { setBreadcrumbs } = useBreadcurmbs()
   const [selecredPlanId, setSelectedPlanId] = useState(null)
   const { confirm, options, handleClose, isOpen } = useDeleteConfirmation();
 
@@ -34,8 +36,16 @@ export default function Index() {
   const handleEdit = async (id) => {
     setSelectedPlanId(id);
   }
+
+  useEffect(() => {
+    setBreadcrumbs([
+      { label: "Plans" }
+    ])
+
+    return () => setBreadcrumbs([])
+  }, [setBreadcrumbs])
   return (
-    <AdminLayout>
+    <>
       <PageHeader title="Plans" description="View your plans list here." icon={BiCreditCard}>
         <Button>New Plans</Button>
       </PageHeader>
@@ -54,7 +64,8 @@ export default function Index() {
         onClose={() => setSelectedPlanId(null)}
         onUpdate={console.log('hello')}
       />
-
-    </AdminLayout>
+    </>
   )
 }
+
+Index.layout = (page) => <AdminLayout>{page}</AdminLayout>

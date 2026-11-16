@@ -4,12 +4,14 @@ import { packages } from "../../Database/packages";
 import AdminLayout from "../../Layouts/AdminLayout";
 import { columns } from "./Components/Columns";
 import useDeleteConfirmation from "../../Hooks/use-delete-confirmation";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Create from "./Create";
 import DeleteConfirmationModal from "../../Components/DeleteConfirmationModal";
 import Edit from "./Edit";
+import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
 
 export default function Index() {
+  const { setBreadcrumbs } = useBreadcurmbs()
   const [selectedPkgId, setSelectedPkgId] = useState(null)
   const { confirm, options, handleClose, isOpen } = useDeleteConfirmation();
 
@@ -33,9 +35,16 @@ export default function Index() {
     setSelectedPkgId(id);
   }
 
+  useEffect(() => {
+    setBreadcrumbs([
+      { label: "Packages" }
+    ])
+
+    return () => setBreadcrumbs([])
+  }, [setBreadcrumbs])
   return (
-    <AdminLayout>
-      <PageHeader title="Packages" description="View your packages list here."/>
+    <>
+      <PageHeader title="Packages" description="View your packages list here." />
       <div className="mt-6">
         <DataTable
           columns={columns}
@@ -61,6 +70,8 @@ export default function Index() {
         onClose={() => setSelectedPkgId(null)}
         onUpdate={console.log('hello')}
       />
-    </AdminLayout>
+    </>
   )
 }
+
+Index.layout = (page) => <AdminLayout>{page}</AdminLayout>

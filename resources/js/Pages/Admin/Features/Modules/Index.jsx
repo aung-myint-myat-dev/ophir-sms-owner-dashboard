@@ -8,10 +8,12 @@ import { columns } from "./Components/Columns";
 import Create from "./Create";
 import DeleteConfirmationModal from "../../Components/DeleteConfirmationModal";
 import Edit from "./Edit";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import useDeleteConfirmation from "../../Hooks/use-delete-confirmation";
+import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
 
 export default function Index() {
+  const { setBreadcrumbs } = useBreadcurmbs()
   const [selectedModuleId, setSelectedModuleId] = useState(null)
   const { confirm, options, handleClose, isOpen } = useDeleteConfirmation();
 
@@ -34,8 +36,17 @@ export default function Index() {
   const handleEdit = async (id) => {
     setSelectedModuleId(id);
   }
+
+  useEffect(() => {
+    setBreadcrumbs([
+      { label: "Modules" }
+    ])
+
+    return () => setBreadcrumbs([])
+  }, [setBreadcrumbs])
+  
   return (
-    <AdminLayout>
+    <>
       <PageHeader title="Modules" description="View your modules list here." icon={BiBox} />
       <div className="mt-6">
         <DataTable
@@ -57,6 +68,8 @@ export default function Index() {
         onClose={() => setSelectedModuleId(null)}
         onUpdate={console.log('hello')}
       />
-    </AdminLayout>
+    </>
   )
 }
+
+Index.layout = (page) => <AdminLayout>{page}</AdminLayout>
