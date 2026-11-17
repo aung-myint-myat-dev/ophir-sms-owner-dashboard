@@ -12,7 +12,7 @@ export default function RadioCard({
   return (
     <label
       className={`
-        flex cursor-pointer items-center gap-3 rounded-xl border p-4
+        flex cursor-pointer items-center gap-4 rounded-xl border p-4
         transition-colors hover:bg-muted/50
         ${selected
           ? "border-primary bg-primary/5 ring-1 ring-primary"
@@ -36,7 +36,7 @@ export default function RadioCard({
       )}
 
       <div className="min-w-0 flex-1">
-        <p className="text-xs font-medium">{label}</p>
+        <p className="text-sm font-medium">{label}</p>
 
         {description && (
           <p className="mt-1 text-xs text-muted-foreground">

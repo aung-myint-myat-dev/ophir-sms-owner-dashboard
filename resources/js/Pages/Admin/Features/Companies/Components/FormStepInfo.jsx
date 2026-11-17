@@ -25,26 +25,26 @@ export default function FormStepInfo({ currentStepIndex }) {
 
             {/* Step Icon */}
             <div
-              className={`relative z-10 mb-3 flex size-9 items-center justify-center rounded-full transition-colors ${completed || active
+              className={`relative z-10 mb-3 flex size-10 items-center justify-center rounded-full transition-colors ${completed || active
                 ? "bg-primary text-primary-foreground"
                 : "bg-muted text-muted-foreground"
                 }`}
             >
               {completed ? (
-                <BiCheck className="size-4" />
+                <BiCheck className="size-5" />
               ) : (
-                <Icon className="size-4" />
+                <Icon className="size-5" />
               )}
             </div>
 
             <p
-              className={`text-xs font-medium ${active ? "text-primary" : "text-foreground"
+              className={`text-sm font-medium ${active ? "text-primary" : "text-foreground"
                 }`}
             >
               {step.title}
             </p>
 
-            <p className="mt-0.5 hidden text-[10px] text-muted-foreground sm:block">
+            <p className="mt-0.5 hidden text-xs text-muted-foreground sm:block">
               {step.description}
             </p>
           </div>

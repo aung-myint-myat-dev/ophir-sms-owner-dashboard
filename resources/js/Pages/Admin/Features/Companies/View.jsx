@@ -39,10 +39,10 @@ export default function View({ id }) {
               { label: "Address", value: company?.address },
             ].map((item) => (
               <div key={item.label} className="space-y-1.5 min-w-0">
-                <p className="text-[10px] font-medium text-muted-foreground">
+                <p className="text-xs font-medium text-muted-foreground">
                   {item.label}
                 </p>
-                <p className="text-xs font-semibold text-primary break-words">
+                <p className="text-lg font-semibold break-words">
                   {item.value || "—"}
                 </p>
               </div>
@@ -55,100 +55,95 @@ export default function View({ id }) {
           description="Overview of company subscriptions."
           className="flex-1 min-h-0"
         >
-          <div className="grid grid-cols-3 gap-4 mt-4">
-            {subscriptionStats.map((item) => (
-              <div
-                key={item.label}
-                className={`rounded-lg border py-2 px-4 space-y-2
-            ${item.className}`}
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-medium text-muted-foreground">
-                    {item.label}
-                  </span>
+          <div className="flex items-stretch mt-6 px-4">
+            {subscriptionStats.map((item, index) => (
+              <div key={item.label} className="flex flex-1 min-w-0">
+                {/* VERTICAL SEPARATOR */}
+                {index !== 0 && (
+                  <div className="w-px bg-border mx-4 shrink-0" />
+                )}
 
-                  <span
-                    className={`size-1.5 rounded-full ${item.dotClass}`}
-                  />
+                <div className="flex-1 min-w-0 space-y-3">
+                  <div className="flex items-center gap-2">
+                    <span className={`size-1.5 rounded-full shrink-0 ${item.dotClass}`} />
+                    <span className="text-xs font-medium text-muted-foreground">
+                      {item.label}
+                    </span>
+                  </div>
+
+                  <p className={`text-2xl font-semibold tabular-nums text-${item.color}-600`}>
+                    {String(item.value).padStart(2, "0")}
+                  </p>
+
+                  <p className="text-[10px] text-muted-foreground">
+                    {item.description}
+                  </p>
                 </div>
-
-                <p
-                  className={`text-xl font-semibold tabular-nums text-${item.color}-600`}
-                >
-                  {item.value.toString().padStart(2, "0")}
-                </p>
-
-                <p className="text-[10px] text-muted-foreground">
-                  {item.description}
-                </p>
               </div>
             ))}
           </div>
         </Card>
       </div>
 
-      <div className="mt-4 space-y-4">
 
+      <div className="mt-8 space-y-8">
         <Card
-          title="Active Package Plans"
-          description="Currently active package and plans list."
+          title="Purchased Package Plans"
+          description="Company's purchased package and plans list."
         >
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="mt-4 space-y-3">
             {purchasedPackagePlans.map((item) => {
               const status = packagePlanStatusConfig[item.status];
 
               return (
                 <div
                   key={`${item.module}-${item.packageName}`}
-                  className="
-          flex items-center gap-3
-          rounded-xl border bg-card p-4
-          transition-colors duration-200
-          hover:bg-muted/30
-        "
+                  className=" flex flex-col gap-3 border-b border-dashed p-4 transition-colors hover:bg-muted/20 sm:flex-row sm:items-center "
                 >
                   {/* Module */}
-                  <div className="
-          flex size-10 shrink-0 items-center justify-center
-          rounded-lg bg-muted
-          text-xs font-semibold text-muted-foreground
-        ">
+                  <div className=" flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-xs font-semibold text-primary ">
                     {item.module}
                   </div>
 
                   {/* Package Information */}
-                  <div className="min-w-0 flex-1 space-y-1">
+                  <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold">
                       {item.packageName}
                     </p>
 
-                    <p className="text-xs text-muted-foreground">
-                      {item.planName}
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {item.planName} Plan
+                    </p>
+                  </div>
+
+                  {/* Expiration Date */}
+                  <div className="shrink-0 sm:w-36">
+                    <p className="text-[10px] text-muted-foreground">
+                      Expiration Date
                     </p>
 
-                    <p className="text-[11px] text-muted-foreground">
-                      {item.expireAt
-                        ? `Expires on ${item.expireAt}`
-                        : "No expiration date"}
+                    <p className="mt-1 text-xs font-medium">
+                      {item.expireAt ?? "No expiration date"}
                     </p>
                   </div>
 
                   {/* Status */}
-                  {status && (
-                    <span
-                      className={`
-              inline-flex shrink-0 items-center gap-1.5
-              rounded-full px-2.5 py-1
-              text-[10px] font-medium
-              ${status.className}
-            `}
-                    >
+                  <div className="shrink-0 sm:w-28 sm:text-right">
+                    <p className="text-[10px] text-muted-foreground">
+                      Subscription Status
+                    </p>
+
+                    {status && (
                       <span
-                        className={`size-1.5 shrink-0 rounded-full ${status.dotClass}`}
-                      />
-                      {status.label}
-                    </span>
-                  )}
+                        className={` mt-1 inline-flex items-center gap-1.5 text-xs font-medium ${status.className} `}
+                      >
+                        <span
+                          className={`size-1.5 rounded-full ${status.dotClass}`}
+                        />
+                        {status.label}
+                      </span>
+                    )}
+                  </div>
                 </div>
               );
             })}
@@ -156,22 +151,14 @@ export default function View({ id }) {
         </Card>
 
         <Card title="Subscriptions Histories" description="Company subscriptions histories." className="flex flex-col gap-4">
-          {/* <DataTable columns={subscriptionHistoryColumns} data={subscriptionHistories} /> */}
           <div className="mt-4 space-y-3">
             {subscriptionHistories.map((sub) => (
               <div
                 key={sub.id}
-                className="
-        flex flex-col gap-3 border-b border-dashed bg-card p-4
-        transition-colors hover:bg-muted/20
-        sm:flex-row sm:items-center
-      "
+                className=" flex flex-col gap-3 border-b border-dashed bg-card p-4 transition-colors hover:bg-muted/20 sm:flex-row sm:items-center "
               >
                 {/* Module Icon */}
-                <div className="
-        flex size-10 shrink-0 items-center justify-center
-        rounded-lg bg-primary/10 text-primary
-      ">
+                <div className=" flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary ">
                   <BiPackage className="size-5" />
                 </div>
 

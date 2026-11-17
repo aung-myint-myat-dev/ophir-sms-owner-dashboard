@@ -44,5 +44,6 @@ export default function useFormStep({ steps, selectedModuleId, selectedModulePac
     handleNext,
     handlePrev,
     resetStep,
+    isStepValid,
   }
 }

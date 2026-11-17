@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 export default function useAddPackage({ packages, modulePackages, modulePackagePlans, plans }) {
   const [selectedModuleId, setSelectedModuleId] = useState(null);
@@ -49,6 +49,22 @@ export default function useAddPackage({ packages, modulePackages, modulePackageP
     setSelectedModulePackagePlanId(id);
   }
 
+  const handleEditModulePackagePlan = (modulePackagePlanId) => {
+    if (!modulePackagePlanId) return
+
+    const modulePackagePlan = modulePackagePlans.find((mpp) => mpp.id === modulePackagePlanId) ?? null
+
+    if (!modulePackagePlan) return
+
+    const modulePackage = modulePackages.find((mp) => mp.id === modulePackagePlan.module_package_id) ?? null
+
+    if (!modulePackage) return
+
+    setSelectedModuleId(modulePackage.module_id)
+    setSelectedModulePackageId(modulePackage.id)
+    setSelectedModulePackagePlanId(modulePackagePlanId)
+  }
+
   const resetPackage = () => {
     setSelectedModuleId(null)
     setSelectedModulePackageId(null)
@@ -65,6 +81,7 @@ export default function useAddPackage({ packages, modulePackages, modulePackageP
     handleSelectModule,
     handleSelectModulePackage,
     handleSelectModulePackagePlan,
+    handleEditModulePackagePlan,
     resetPackage,
   }
 }

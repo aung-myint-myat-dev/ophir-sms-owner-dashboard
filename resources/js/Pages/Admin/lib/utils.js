@@ -4,4 +4,6 @@ export function handleChange(event, setForm) {
     ...prev,
     [name]: value,
   }))
-} 
+}
+
+export const formatCurrency = (amount) => `${amount.toLocaleString("en-US")} MMK`;

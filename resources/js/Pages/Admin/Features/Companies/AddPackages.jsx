@@ -8,6 +8,7 @@ import Button from "../../Components/Ui/Button";
 import Input from "../../Components/Ui/Input";
 import {
   BiBox,
+  BiCreditCard,
   BiPackage,
 } from "react-icons/bi";
 import { CREATE_FORM_STEPS } from "./constants";
@@ -20,10 +21,12 @@ import { modulePackages } from "../../Database/modulePackages";
 import { modulePackagePlans } from "../../Database/modulePackagePlans";
 import useFormStep from "./Hooks/use-form-step";
 import PackageCartItem from "./Components/PackageCartItem";
+import { formatCurrency } from "../../lib/utils";
+import { DatePicker } from "../../Components/Ui/DatePicker";
 
 export default function AddPackages({ id }) {
   const { setBreadcrumbs } = useBreadcurmbs();
-
+  
   const {
     selectedModuleId,
     selectedModulePackageId,
@@ -33,6 +36,7 @@ export default function AddPackages({ id }) {
     handleSelectModule,
     handleSelectModulePackage,
     handleSelectModulePackagePlan,
+    handleEditModulePackagePlan,
     resetPackage,
   } = useAddPackage({
     packages,
@@ -47,6 +51,7 @@ export default function AddPackages({ id }) {
     handleNext,
     handlePrev,
     resetStep,
+    isStepValid,
   } = useFormStep({
     steps: CREATE_FORM_STEPS,
     selectedModuleId,
@@ -80,9 +85,21 @@ export default function AddPackages({ id }) {
 
   const handleAdd = () => {
     setModulePackagePlanIds((prev) => {
-      console.log("Previus id - ", prev)
-      console.log("Current id - ", selectedModuleId)
-      return [...prev, selectedModulePackagePlanId]
+      const filtered = prev.filter((prevId) => {
+        const prevPlan = modulePackagePlans.find(
+          (item) => item.id === prevId
+        );
+
+        const prevModulePackage = modulePackages.find(
+          (item) => item.id === prevPlan?.module_package_id
+        );
+
+        return (
+          prevModulePackage?.module_id !== selectedModuleId
+        );
+      });
+
+      return [...filtered, selectedModulePackagePlanId];
     });
     resetStep();
     resetPackage();
@@ -108,33 +125,29 @@ export default function AddPackages({ id }) {
 
   const total = subtotal - discountAmount;
 
-  const formatCurrency = (amount) =>
-    `${amount.toLocaleString("en-US")} MMK`;
-
   return (
-    <div className="flex h-[calc(100vh-130px)] min-h-0 gap-4 overflow-hidden">
+    <div className="flex min-h-0 gap-4 overflow-hidden">
 
-      {/* Left: Scrollable Package Selection */}
-      <section className="min-w-0 flex-1 overflow-hidden">
+      {/* LEFT: PACKAGE CHOOSE SECTION */}
+      <section className="min-w-0 max-h-[calc(100vh-250px)] flex-1 overflow-hidden">
         <Card
           title="Add packages"
           description="Follow these steps to add packages."
           className="h-full min-h-0 flex flex-col gap-2"
         >
-          {/* Main Content */}
-          <div className="flex flex-1 min-h-0 flex-col">
+          <div className="flex flex-1 min-h-0 flex-col mt-4">
 
-            {/* Fixed Step Info */}
+            {/* STEP INFO DISPLAY */}
             <FormStepInfo
               currentStepIndex={currentStepIndex}
             />
 
-            {/* Scrollable Content */}
-            <div className="mt-2 min-h-0 flex-1 overflow-y-auto hide-scrollbar">
+            {/* STEP CONTENT */}
+            <div className="mt-4 min-h-0 flex-1 overflow-y-auto hide-scrollbar">
               {currentStep === CREATE_FORM_STEPS[0] && (
                 <section className="space-y-6">
                   {/* Choose Module */}
-                  <div className="grid grid-cols-2 gap-2 p-4">
+                  <div className="grid grid-cols-2 gap-4 p-4">
                     {modules.map((module, index) => (
                       <RadioCard
                         key={index}
@@ -154,7 +167,7 @@ export default function AddPackages({ id }) {
               {currentStep === CREATE_FORM_STEPS[1] && (
                 <section className="space-y-6">
                   {/* Choose Package */}
-                  <div className="grid grid-cols-2 gap-2 p-4">
+                  <div className="grid grid-cols-3 gap-4 p-4">
                     {availableModulePackages.map((item, index) => (
                       <RadioCard
                         key={index}
@@ -162,7 +175,7 @@ export default function AddPackages({ id }) {
                         value={item.package.id}
                         label={item.package.name}
                         description={item.package.description ?? ''}
-                        icon={BiBox}
+                        icon={BiPackage}
                         selected={selectedModulePackageId === item.id}
                         onChange={() => handleSelectModulePackage(item.id)}
                       />
@@ -173,15 +186,15 @@ export default function AddPackages({ id }) {
 
               {currentStep === CREATE_FORM_STEPS[2] && (
                 <section className="space-y-6">
-                  <div className="grid grid-cols-2 gap-2 p-4">
+                  <div className="grid grid-cols-3 gap-4 p-4">
                     {availableModulePackagePlans.map((plan, index) => (
                       <RadioCard
                         key={index}
                         name="plan"
                         value={plan.id}
                         label={plan.name}
-                        description={plan.price ?? ''}
-                        icon={BiBox}
+                        description={formatCurrency(plan.price) ?? ''}
+                        icon={BiCreditCard}
                         selected={selectedModulePackagePlanId === plan.module_package_plan_id}
                         onChange={() => handleSelectModulePackagePlan(plan.module_package_plan_id)}
                       />
@@ -192,39 +205,28 @@ export default function AddPackages({ id }) {
             </div>
           </div>
 
-          {/* Fixed Footer */}
+          {/* CHOOSE PACKAGE STEP FOOTER */}
           <div className="shrink-0 text-right">
             {currentStepIndex > 0 && (
-              <Button
-                onClick={handlePrev}
-                variant="outline"
-                className="me-2"
-              >
-                Prev
-              </Button>
+              <Button onClick={handlePrev} variant="outline" className="me-2" >Prev</Button>
             )}
-
             {currentStepIndex === CREATE_FORM_STEPS.length - 1 ? (
-              <Button
-                onClick={handleAdd}
-              >
-                Add
-              </Button>
+              <Button onClick={handleAdd} > Add </Button>
             ) : (
-              <Button onClick={handleNext}>Next</Button>
+              <Button disabled={!isStepValid()} onClick={handleNext}>Next</Button>
             )}
           </div>
         </Card>
       </section>
 
-      {/* Right: Fixed Cart */}
-      <aside className="w-[360px] shrink-0">
+      {/* RIGHT: PACKAGE CART */}
+      <aside className="w-[380px] shrink-0">
         <Card
           title="Packages Cart"
           description="Review your selected packages."
           className="flex h-full flex-col"
         >
-          {/* Cart Items */}
+          {/* CART ITEM CONTAINER */}
           <div className="mt-4 flex min-h-0 flex-1 flex-col overflow-y-auto hide-scrollbar">
             {modulePackagePlanIds.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center text-center">
@@ -246,51 +248,66 @@ export default function AddPackages({ id }) {
             ) : (
               <div className="space-y-2">
                 {getCartPackages(modulePackagePlanIds)?.map((cartPackage, index) => (
+                  // CART ITEMS
                   <PackageCartItem
                     key={index}
                     cartPackage={cartPackage}
                     index={index}
-                    onDelete={() =>
+                    onDelete={() => {
                       setModulePackagePlanIds((prev) =>
                         prev.filter(
                           (id) => id !== cartPackage.module_package_plan_id
                         )
-                      )} />
+                      )
+                      resetPackage();
+                      resetStep();
+                    }}
+                    onEdit={() => handleEditModulePackagePlan(cartPackage.module_package_plan_id)} />
                 ))}
               </div>
             )}
           </div>
 
-          {/* Price Summary - Always Visible */}
+          {/* PRICE SUMMARY */}
           <div className="mt-4 space-y-2 border-t border-dashed pt-4">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-xs text-muted-foreground">Subtotal</span>
-              <span className=" text-xs font-medium">{formatCurrency(subtotal)}</span>
+              <span className="text-sm text-muted-foreground">Subtotal</span>
+              <span className=" text-sm font-medium">{formatCurrency(subtotal)}</span>
             </div>
 
             <div className="flex items-center justify-between gap-3">
-              <span className="text-xs text-muted-foreground">
+              <span className="text-sm text-muted-foreground">
                 Discount
               </span>
 
-              <div className="w-24">
-                <Input placeholder="0" value={discount} onChange={(e) => setDiscount(e.target.value)} />
+              <div className="w-36">
+                <Input placeholder="0" disabled={modulePackagePlanIds.length === 0} value={discount} onChange={(e) => setDiscount(e.target.value)} />
               </div>
             </div>
 
-            <div className="flex items-center justify-between border-t border-dashed pt-3">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-sm text-muted-foreground">
+                Contract Date
+              </span>
+
+              <div className="w-36 relative">
+                <DatePicker />
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between border-t border-dashed py-3">
               <span className="text-sm font-semibold">
                 Total
               </span>
 
-              <span className="text-lg font-bold text-primary">
+              <span className="text-sm font-bold text-primary">
                 {formatCurrency(total)}
               </span>
             </div>
 
             <div className="text-right">
-              <Button block disabled={modulePackagePlanIds.length === 0}>
-                Continue
+              <Button disabled={modulePackagePlanIds.length === 0}>
+                Save
               </Button>
             </div>
           </div>
