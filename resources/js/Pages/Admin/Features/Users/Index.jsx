@@ -14,20 +14,14 @@ import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
 export default function Index() {
   const { setBreadcrumbs } = useBreadcurmbs()
   const [selectedUserId, setSelectedUserId] = useState(null)
-  const { confirm, options, handleClose, isOpen } = useDeleteConfirmation();
+  const deleteConfirmation = useDeleteConfirmation();
 
   const selectedUser = useMemo(() => {
     return users.find((user) => user.id === selectedUserId) ?? null
   }, [selectedUserId])
 
   const handleDelete = async (id) => {
-    console.log("deleting", id);
-    const result = await confirm({
-      title: "Delete User!",
-      description: "Are you sure want to delete this user?.",
-    })
-
-    if (!result) return;
+    deleteConfirmation.requestConfirmation();
 
     // API Call here.
   }
@@ -58,13 +52,6 @@ export default function Index() {
           <Create />
         </DataTable>
       </div>
-
-      <DeleteConfirmationModal
-        open={isOpen}
-        {...options}
-        onConfirm={() => handleClose(true)}
-        onCancel={() => handleClose(false)}
-      />
 
       <Edit
         open={!!selectedUser}

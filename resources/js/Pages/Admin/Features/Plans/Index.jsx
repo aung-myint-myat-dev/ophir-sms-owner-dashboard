@@ -7,7 +7,6 @@ import AdminLayout from "../../Layouts/AdminLayout";
 import { columns } from "./Components/Columns";
 import Create from "./Create";
 import useDeleteConfirmation from "../../Hooks/use-delete-confirmation";
-import DeleteConfirmationModal from "../../Components/DeleteConfirmationModal";
 import Edit from "./Edit";
 import { useEffect, useMemo, useState } from "react";
 import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
@@ -15,21 +14,14 @@ import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
 export default function Index() {
   const { setBreadcrumbs } = useBreadcurmbs()
   const [selecredPlanId, setSelectedPlanId] = useState(null)
-  const { confirm, options, handleClose, isOpen } = useDeleteConfirmation();
+  const deleteConfirmation = useDeleteConfirmation();
 
   const selectedPlan = useMemo(() => {
     return plans.find((plan) => plan.id === selecredPlanId) ?? null
   }, [selecredPlanId])
 
-  const handleDelete = async (id) => {
-    console.log("deleting", id);
-    const result = await confirm({
-      title: "Delete Plan!",
-      description: "Are you sure want to delete this plan?.",
-    })
-
-    if (!result) return;
-
+  const handleDelete = (id) => {
+    deleteConfirmation.requestConfirmation();
     // API Call here.
   }
 
@@ -37,6 +29,9 @@ export default function Index() {
     setSelectedPlanId(id);
   }
 
+  /**
+   * Page Breadcrumbs Setup
+   */
   useEffect(() => {
     setBreadcrumbs([
       { label: "Plans" }
@@ -44,19 +39,22 @@ export default function Index() {
 
     return () => setBreadcrumbs([])
   }, [setBreadcrumbs])
+
   return (
     <>
-      <PageHeader title="Plans" description="View your plans list here." icon={BiCreditCard}>
-        <Button>New Plans</Button>
-      </PageHeader>
-
+      <PageHeader title="Plans" description="View your plans list here." icon={BiCreditCard} />
       <div className="mt-6">
-        <DataTable handleDelete={handleDelete} handleEdit={handleEdit} columns={columns} data={plans} searchKey="name" filterPlaeholder="Filter by name...">
+        <DataTable
+          columns={columns}
+          data={plans}
+          searchKey="name"
+          filterPlaeholder="Filter by name..."
+          handleDelete={handleDelete}
+          handleEdit={handleEdit}
+        >
           <Create />
         </DataTable>
       </div>
-
-      <DeleteConfirmationModal open={isOpen} {...options} onConfirm={() => handleClose(true)} onCancel={() => handleClose(false)} />
 
       <Edit
         open={!!selectedPlan}

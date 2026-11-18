@@ -6,11 +6,12 @@ export default function PackageCartItem({ cartPackage, index, onDelete, onEdit }
       className="group relative border-b border-dashed py-2.5 last:border-b-0"
     >
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-bold uppercase text-primary">{cartPackage.moduleName}
+        <h2 className="text-sm font-bold uppercase text-primary">
+          <span className="text-sm text-muted-foreground">
+            #{index + 1} {' '}
+          </span>
+          {cartPackage.moduleName}
         </h2>
-        <span className="text-sm text-muted-foreground">
-          #{index + 1}
-        </span>
 
         <div className="flex items-center gap-2">
           <button

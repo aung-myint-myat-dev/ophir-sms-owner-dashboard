@@ -1,27 +1,12 @@
-import { useCallback, useState } from "react";
+import { useContext } from "react";
+import { DeleteConfirmationContext } from "../Contexts/DeleteConfirmationContext";
 
 export default function useDeleteConfirmation() {
-  const [options, setOptions] = useState(null)
-  const [resolver, setResolver] = useState(null)
+  const context = useContext(DeleteConfirmationContext)
 
-  const confirm = useCallback((config = {}) => {
-    setOptions(config);
-
-    return new Promise((resolver) => {
-      setResolver(() => resolver)
-    })
-  }, [])
-
-  const handleClose = (result) => {
-    resolver?.(result);
-    setOptions(null)
-    setResolver(null)
+  if (!context) {
+    throw new Error("useDeleteConfirmation() must be used under DeleteConfirmationProvider.")
   }
 
-  return {
-    confirm,
-    options,
-    handleClose,
-    isOpen: !!options
-  }
+  return context
 }

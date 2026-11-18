@@ -149,7 +149,7 @@ export default function DropdownMenu({
             }}
             className={`
               z-[9999]
-              min-w-36
+              min-w-40
               max-w-[calc(100vw-16px)]
               max-h-[calc(100vh-16px)]
               overflow-y-auto
@@ -183,7 +183,7 @@ export function DropdownMenuItem({
       className={`
         flex w-full items-center gap-2.5
         px-2.5 py-1.5
-        text-left text-sm
+        text-left text-base
         transition-colors
         cursor-pointer
         ${variant === "destructive"

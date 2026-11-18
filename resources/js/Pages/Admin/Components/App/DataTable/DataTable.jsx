@@ -2,12 +2,28 @@ import { useTable } from "@tanstack/react-table";
 import { features } from "./DataTableFeatures";
 import Input from "../../Ui/Input";
 import { useState } from "react";
+import Button from "../../Ui/Button";
+import { BiChevronLeft, BiChevronRight, BiChevronsLeft, BiChevronsRight } from "react-icons/bi";
+import Select, { SelectOption } from "../../Ui/Select";
 
-export default function DataTable({ columns, data, children, searchKey = '', filterPlaeholder = 'Filter', handleDelete, handleEdit }) {
-  const [columnFilters, setColumnFilters] = useState([])
+export default function DataTable({
+  columns,
+  data,
+  children,
+  searchKey = "",
+  filterPlaeholder = "Filter",
+  handleDelete,
+  handleEdit,
+}) {
+  const [columnFilters, setColumnFilters] = useState([]);
+
+  const [pagination, setPagination] = useState({
+    pageIndex: 0,
+    pageSize: 10,
+  });
 
   const table = useTable({
-    key: 'companies-data-table',
+    key: "companies-data-table",
     debugTable: true,
     features,
     columns,
@@ -17,26 +33,35 @@ export default function DataTable({ columns, data, children, searchKey = '', fil
       onEdit: handleEdit,
     },
     state: {
+      pagination,
       columnFilters,
     },
+    onPaginationChange: setPagination,
     onColumnFiltersChange: setColumnFilters,
-  })
+  });
+
+  const currentPage = table.state.pagination.pageIndex + 1;
+  const pageCount = table.getPageCount();
 
   return (
     <>
-      <div className="mb-4 flex items-center gap-2 justify-between">
+      <div className="mb-4 flex items-center justify-between gap-2">
         <div className="max-w-sm flex-1">
           <Input
             placeholder={filterPlaeholder}
             value={table.getColumn(searchKey)?.getFilterValue() ?? ""}
-            onChange={(e) => table.getColumn(searchKey)?.setFilterValue(e.target.value)}
-            className="max-w-sm" />
+            onChange={(e) =>
+              table.getColumn(searchKey)?.setFilterValue(e.target.value)
+            }
+            className="max-w-sm"
+          />
         </div>
 
         <div className="flex items-center gap-2">
           {children}
         </div>
       </div>
+
       <div className="w-full overflow-x-auto rounded-lg border border-border bg-card shadow-xs">
         <table className="w-full border-collapse text-left text-sm">
           <thead className="bg-muted/40">
@@ -57,9 +82,8 @@ export default function DataTable({ columns, data, children, searchKey = '', fil
           </thead>
 
           <tbody>
-            {table.getFilteredRowModel().rows?.length ? (
-
-              table.getFilteredRowModel().rows.map((row) => (
+            {table.getRowModel().rows.length ? (
+              table.getRowModel().rows.map((row) => (
                 <tr
                   key={row.id}
                   className="border-b border-border/70 transition-colors hover:bg-muted/30 last:border-0"
@@ -67,7 +91,7 @@ export default function DataTable({ columns, data, children, searchKey = '', fil
                   {row.getAllCells().map((cell) => (
                     <td
                       key={cell.id}
-                      className="h-[46px] px-4 text-sm text-card-foreground"
+                      className="h-[46px] px-4 text-base text-card-foreground"
                     >
                       <table.FlexRender cell={cell} />
                     </td>
@@ -76,37 +100,66 @@ export default function DataTable({ columns, data, children, searchKey = '', fil
               ))
             ) : (
               <tr>
-
-                <th
+                <td
                   colSpan={columns.length}
-                  className="h-11 px-4 text-xs font-semibold text-muted-foreground text-center"
+                  className="h-11 px-4 text-center text-xs font-semibold text-muted-foreground"
                 >
                   No result.
-                </th>
-
+                </td>
               </tr>
             )}
           </tbody>
-
-          {/* <tfoot className="border-t border-border bg-muted/20">
-            {table.getFooterGroups().map((footerGroup) => (
-              <tr key={footerGroup.id}>
-                {footerGroup.headers.map((header) => (
-                  <th
-                    key={header.id}
-                    className="h-11 px-4 text-xs font-semibold text-foreground"
-                  >
-                    {header.isPlaceholder ? null : (
-                      <table.FlexRender footer={header} />
-                    )}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </tfoot> */}
         </table>
+
+        {/* Pagination */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border p-4">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <span>
+              Page {currentPage} of {pageCount || 1}
+            </span>
+
+            <div className="w-20">
+              <Select value={pagination.pageSize} onChange={(e) => table.setPageSize(Number(e.target.value))}>
+                {[5, 10, 20, 30, 40, 50].map((pageSize) => (
+                  <SelectOption key={pageSize} value={pageSize}>{pageSize}</SelectOption>
+                ))}
+              </Select>
+            </div>
+
+            <span>Rows / page</span>
+          </div>
+
+          <div className="flex items-center gap-1">
+            <Button
+              onClick={() => table.firstPage()}
+              disabled={!table.getCanPreviousPage()}
+            >
+              <BiChevronsLeft />
+            </Button>
+
+            <Button
+              onClick={() => table.previousPage()}
+              disabled={!table.getCanPreviousPage()}
+            >
+              <BiChevronLeft />
+            </Button>
+
+            <Button
+              onClick={() => table.nextPage()}
+              disabled={!table.getCanNextPage()}
+            >
+              <BiChevronRight />
+            </Button>
+
+            <Button
+              onClick={() => table.lastPage()}
+              disabled={!table.getCanNextPage()}
+            >
+              <BiChevronsRight />
+            </Button>
+          </div>
+        </div>
       </div>
     </>
-
-  )
+  );
 }

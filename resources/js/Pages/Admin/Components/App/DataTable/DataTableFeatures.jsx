@@ -1,13 +1,14 @@
-import { createFilteredRowModel, filterFn_includesString, tableFeatures } from "@tanstack/react-table";
+import { createFilteredRowModel, createPaginatedRowModel, filterFn_includesString, tableFeatures } from "@tanstack/react-table";
 import {
   columnFilteringFeature,
-  globalFilteringFeature,
+  rowPaginationFeature,
 } from "@tanstack/react-table";
 
 export const features = tableFeatures({
   columnFilteringFeature,
-  globalFilteringFeature,
+  rowPaginationFeature,
   filteredRowModel: createFilteredRowModel(),
+  paginatedRowModel: createPaginatedRowModel(),
   filterFns: {
     includesString: filterFn_includesString,
   }
