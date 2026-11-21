@@ -1,34 +1,26 @@
+import { BiPlus, BiSearch } from "react-icons/bi";
 import PageHeader from "../../Components/App/PageHeader";
 import AdminLayout from "../../Layouts/AdminLayout";
-import { columns } from "./Components/DataTable/Columns";
-import DataTable from "../../Components/App/DataTable/DataTable";
-import { companies } from "../../Database/companies";
-import Create from "./Create";
-import Edit from "./Edit";
-import useDeleteConfirmation from "../../Hooks/use-delete-confirmation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect } from "react";
 import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
+import Input from "../../Components/Ui/Input";
+import Button from "../../Components/Ui/Button";
+import useCompanyList from "./hooks/use-company-list";
+import CompanyTable from "./components/company-table";
 
 export default function Index() {
   const { setBreadcrumbs } = useBreadcurmbs()
-  const [selectedCompanyId, setSelectedCompanyId] = useState(null)
-  const deleteConfirmation = useDeleteConfirmation();
 
-  const selectedCompany = useMemo(() => {
-    return companies.find((company) => company.id === selectedCompanyId) ?? null
-  }, [selectedCompanyId])
-
-  const handleDelete = async (id) => {
-    deleteConfirmation.requestConfirmation();
-    // API Call here.
-  }
-
-  const handleEdit = async (id) => {
-    setSelectedCompanyId(id);
-  }
+  const {
+    companies,
+    search,
+    loading,
+    setSearch,
+    handleDeleteCompany,
+  } = useCompanyList()
 
   /**
-   * PAGE BREADCRUMBS SETUP
+   * Page breadcrumb setup
    */
   useEffect(() => {
     setBreadcrumbs([
@@ -40,27 +32,30 @@ export default function Index() {
 
   return (
     <>
-      <PageHeader title="Companies" description="Views your companies here.">
-      </PageHeader>
-      <div className="mt-6">
-        <DataTable
-          columns={columns}
-          data={companies}
-          searchKey="name"
-          filterPlaeholder="Filter by name..."
-          handleDelete={handleDelete}
-          handleEdit={handleEdit}
-        >
-          <Create />
-        </DataTable>
-      </div>
+      {/* Page header */}
+      <PageHeader title="Companies" description="View your companies list here." />
 
-      <Edit
-        open={!!selectedCompany}
-        company={selectedCompany}
-        onClose={() => setSelectedCompanyId(null)}
-        onUpdate={console.log('hello')}
-      />
+      {/* Page content */}
+      <div className="mt-6">
+
+        {/* Table action bar */}
+        <div className="flex items-center justify-between gap-4 mb-4">
+          {/* Filter search input */}
+          <div className="w-full max-w-sm">
+            <Input leftIcon={BiSearch} value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search company by name..." />
+          </div>
+
+          {/* Create form trigger */}
+          <Button icon={BiPlus}>New Company</Button>
+        </div>
+
+        {/* DATA TABLE */}
+        <CompanyTable
+          companies={companies}
+          loading={loading}
+          onDelete={handleDeleteCompany}
+        />
+      </div>
     </>
   )
 }

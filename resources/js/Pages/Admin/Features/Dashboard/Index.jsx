@@ -14,9 +14,9 @@ export default function Index() {
 
   const stats = [
     { label: "Total Companies", value: 10, href: "/admin/companies", icon: BiBuilding },
-    { label: "Total Plans", value: 10, href: "/admin/plans", icon: BiCreditCard },
     { label: "Total Modules", value: 10, href: "/admin/modules", icon: BiSolidBox },
     { label: "Total Packages", value: 10, href: "/admin/packages", icon: BiPackage },
+    { label: "Total Plans", value: 10, href: "/admin/plans", icon: BiCreditCard },
   ]
 
   const subscriptions = [

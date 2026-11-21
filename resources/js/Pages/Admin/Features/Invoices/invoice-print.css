@@ -1,0 +1,63 @@
+
+/* A4 */
+@page invoiceA4 {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+/* A5 */
+@page invoiceA5 {
+  size: A5 portrait;
+  margin: 8mm;
+}
+
+/* Assign paper size */
+#invoice-print-root[data-paper="a4"] {
+  page: invoiceA4;
+}
+
+#invoice-print-root[data-paper="a5"] {
+  page: invoiceA5;
+}
+
+/* Print only target content */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #invoice-print-root,
+  #invoice-print-root * {
+    visibility: visible !important;
+  }
+
+  #invoice-print-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+
+  .invoice-content {
+    width: 100%;
+    color: #000;
+    background: #fff;
+  }
+
+  #invoice-print-root table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  #invoice-print-root th,
+  #invoice-print-root td {
+    border: 1px solid #ddd;
+    padding: 8px;
+  }
+
+  #invoice-print-root th {
+    background: #eee !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

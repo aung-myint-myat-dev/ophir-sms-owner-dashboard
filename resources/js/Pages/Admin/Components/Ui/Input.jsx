@@ -25,7 +25,7 @@ export default function Input({
       >
         {LeftIcon && (
           <LeftIcon
-            size={16}
+            size={20}
             className="shrink-0 text-muted-foreground"
           />
         )}

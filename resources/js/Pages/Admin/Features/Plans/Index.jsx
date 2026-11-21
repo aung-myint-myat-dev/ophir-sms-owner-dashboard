@@ -1,33 +1,23 @@
-import { BiCreditCard, BiPlus } from "react-icons/bi";
-import DataTable from "../../Components/App/DataTable/DataTable";
+import { BiCreditCard, BiPlus, BiSearch } from "react-icons/bi";
 import PageHeader from "../../Components/App/PageHeader";
 import Button from "../../Components/Ui/Button";
-import { plans } from "../../Database/plans";
 import AdminLayout from "../../Layouts/AdminLayout";
-import { columns } from "./Components/Columns";
-import Create from "./Create";
-import useDeleteConfirmation from "../../Hooks/use-delete-confirmation";
-import Edit from "./Edit";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect } from "react";
 import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
+import usePlanList from "./hooks/use-plan-list";
+import PlanTable from "./Components/plan-table";
+import Input from "../../Components/Ui/Input";
 
 export default function Index() {
   const { setBreadcrumbs } = useBreadcurmbs()
-  const [selecredPlanId, setSelectedPlanId] = useState(null)
-  const deleteConfirmation = useDeleteConfirmation();
 
-  const selectedPlan = useMemo(() => {
-    return plans.find((plan) => plan.id === selecredPlanId) ?? null
-  }, [selecredPlanId])
-
-  const handleDelete = (id) => {
-    deleteConfirmation.requestConfirmation();
-    // API Call here.
-  }
-
-  const handleEdit = async (id) => {
-    setSelectedPlanId(id);
-  }
+  const {
+    plans,
+    loading,
+    search,
+    setSearch,
+    handleDeletePlan,
+  } = usePlanList()
 
   /**
    * Page Breadcrumbs Setup
@@ -42,26 +32,31 @@ export default function Index() {
 
   return (
     <>
-      <PageHeader title="Plans" description="View your plans list here." icon={BiCreditCard} />
-      <div className="mt-6">
-        <DataTable
-          columns={columns}
-          data={plans}
-          searchKey="name"
-          filterPlaeholder="Filter by name..."
-          handleDelete={handleDelete}
-          handleEdit={handleEdit}
-        >
-          <Create />
-        </DataTable>
-      </div>
-
-      <Edit
-        open={!!selectedPlan}
-        plan={selectedPlan}
-        onClose={() => setSelectedPlanId(null)}
-        onUpdate={console.log('hello')}
+      <PageHeader
+        title="Plans"
+        description="View your plans list here."
+        icon={BiCreditCard}
       />
+
+      <div className="mt-6">
+        {/* Table action bar */}
+        <div className="flex items-center justify-between gap-4 mb-4">
+          {/* Filter search input */}
+          <div className="w-full max-w-sm">
+            <Input leftIcon={BiSearch} value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search module by name..." />
+          </div>
+
+          {/* Create form trigger */}
+          <Button icon={BiPlus}>New Module</Button>
+        </div>
+
+        {/* DATA TABLE */}
+        <PlanTable
+          plans={plans}
+          loading={loading}
+          onDelete={handleDeletePlan}
+        />
+      </div>
     </>
   )
 }

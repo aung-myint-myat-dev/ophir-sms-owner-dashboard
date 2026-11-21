@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { companies } from "../../Database/companies";
 import AdminLayout from "../../Layouts/AdminLayout";
 import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
-import FormStepInfo from "./Components/FormStepInfo";
+import FormStepInfo from "./components/FormStepInfo";
 import Card from "../../Components/Ui/Card";
 import Button from "../../Components/Ui/Button";
 import Input from "../../Components/Ui/Input";
@@ -13,20 +13,20 @@ import {
 } from "react-icons/bi";
 import { CREATE_FORM_STEPS } from "./constants";
 import { modules } from "../../Database/modules";
-import useAddPackage from "./Hooks/use-add-package";
 import { packages } from "../../Database/packages";
-import RadioCard from "./Components/RadioCard";
+import RadioCard from "./components/RadioCard";
 import { plans } from "../../Database/plans";
 import { modulePackages } from "../../Database/modulePackages";
 import { modulePackagePlans } from "../../Database/modulePackagePlans";
-import useFormStep from "./Hooks/use-form-step";
-import PackageCartItem from "./Components/PackageCartItem";
+import useAddPackage from "./hooks/use-add-package";
+import useFormStep from "./hooks/use-form-step";
+import PackageCartItem from "./components/PackageCartItem";
 import { formatCurrency } from "../../lib/utils";
 import { DatePicker } from "../../Components/Ui/DatePicker";
 
 export default function AddPackages({ id }) {
   const { setBreadcrumbs } = useBreadcurmbs();
-  
+
   const {
     selectedModuleId,
     selectedModulePackageId,
@@ -211,7 +211,7 @@ export default function AddPackages({ id }) {
               <Button onClick={handlePrev} variant="outline" className="me-2" >Prev</Button>
             )}
             {currentStepIndex === CREATE_FORM_STEPS.length - 1 ? (
-              <Button onClick={handleAdd} > Add </Button>
+              <Button disabled={!isStepValid()} onClick={handleAdd} > Add </Button>
             ) : (
               <Button disabled={!isStepValid()} onClick={handleNext}>Next</Button>
             )}

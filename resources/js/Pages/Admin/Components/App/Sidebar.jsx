@@ -1,6 +1,7 @@
-import { BiBox, BiBuilding, BiCard, BiChart, BiCreditCard, BiGrid, BiLayout, BiPackage, BiSolidDashboard, BiUser } from "react-icons/bi"
+import { BiBox, BiBuilding, BiCard, BiChart, BiCreditCard, BiDollar, BiGrid, BiLayout, BiPackage, BiSolidDashboard, BiUser } from "react-icons/bi"
 import NavGroup from "./NavGroup"
-import { Link } from "@inertiajs/react"
+import { TbFileInvoice } from "react-icons/tb"
+import { MdEventRepeat } from "react-icons/md"
 
 export default function Sidebar() {
   const navGroups = [
@@ -23,6 +24,14 @@ export default function Sidebar() {
         { name: "Modules", href: "/admin/modules", icon: BiBox },
         { name: "Packages", href: "/admin/packages", icon: BiPackage },
         { name: "Plans", href: "/admin/plans", icon: BiCreditCard },
+      ]
+    },
+    {
+      title: "Finance Management",
+      children: [
+        { name: "Subscriptions", href: "/admin/subscriptions", icon: MdEventRepeat },
+        { name: "Invoices", href: "/admin/invoices", icon: TbFileInvoice },
+        { name: "Payments", href: "/admin/payments", icon: BiDollar }
       ]
     }
   ]

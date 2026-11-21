@@ -4,8 +4,6 @@ import AdminLayout from "../../Layouts/AdminLayout";
 import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
 import Card from "../../Components/Ui/Card";
 import { packagePlanStatusConfig, purchasedPackagePlans, subscriptionHistories, subscriptionStats } from "./constants";
-import DataTable from "../../Components/App/DataTable/DataTable";
-import { subscriptionHistoryColumns } from "./Components/DataTable/SubscriptionHistoryColumns";
 import { BiPackage } from "react-icons/bi";
 
 export default function View({ id }) {

@@ -4,6 +4,10 @@ use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::prefix('admin')->group(function () {
+    Route::get('login', function () {
+        return Inertia::render('Admin/Features/Auth/Login');
+    })->name('admin.login.get');
+
     Route::get('dashboard', function () {
         return Inertia::render('Admin/Features/Dashboard/Index');
     })->name('admin.dashboard');
@@ -39,4 +43,20 @@ Route::prefix('admin')->group(function () {
     Route::get('plans', function () {
         return Inertia::render('Admin/Features/Plans/Index');
     })->name('admin.plans');
+
+    Route::get('subscriptions', function () {
+        return Inertia::render('Admin/Features/Subscriptions/Index');
+    })->name('admin.subscriptions');
+
+    Route::get('invoices', function () {
+        return Inertia::render('Admin/Features/Invoices/Index');
+    })->name('admin.invoices');
+
+    Route::get('invoices/{id}', function () {
+        return Inertia::render('Admin/Features/Invoices/View');
+    })->name('admin.invoices.view');
+
+    Route::get('payments', function () {
+        return Inertia::render('Admin/Features/Payments/Index');
+    })->name('admin.payments');
 });

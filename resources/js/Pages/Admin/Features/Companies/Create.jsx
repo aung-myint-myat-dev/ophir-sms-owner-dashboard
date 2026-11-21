@@ -5,6 +5,7 @@ import { BiMinus, BiPlus } from "react-icons/bi";
 import Field from "../../Components/Ui/Field";
 import Input from "../../Components/Ui/Input";
 import Textarea from "../../Components/Ui/Textarea";
+import FileInput from "../../Components/Ui/FileInput";
 
 export default function Create() {
   const [open, setOpen] = useState(false);
@@ -79,7 +80,6 @@ export default function Create() {
             <Textarea id="address" name="address" placeholder="Enter company address." />
           </Field>
 
-
           <div className="grid grid-cols-2 gap-4">
             <Field
               label="Branch"
@@ -103,6 +103,17 @@ export default function Create() {
               <Input disabled={branchCount === 1} id="price" name="price" placeholder="Enter price." />
             </Field>
           </div>
+
+          <Field
+            label="Logo"
+            htmlFor="logo"
+            required
+          >
+            <FileInput
+              accept="image/*"
+              error="Please select an image"
+            />
+          </Field>
         </div>
       </Modal>
     </>

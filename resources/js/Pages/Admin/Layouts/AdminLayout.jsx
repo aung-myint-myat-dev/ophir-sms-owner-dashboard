@@ -5,6 +5,7 @@ import BreadcrumbProvider from "../Providers/BreadcrumbProvider";
 import { ThemeProvider } from "../Providers/ThemeProvider";
 import { useLayoutEffect, useRef } from "react";
 import DeleteConfirmationProvider from "../Providers/DeleteConfirmationProvider";
+import { toast, ToastContainer } from "react-toastify";
 
 export default function AdminLayout({ children }) {
   const { url } = usePage()
@@ -37,6 +38,7 @@ export default function AdminLayout({ children }) {
                 </div>
               </main>
             </div>
+            <ToastContainer />
           </div>
         </DeleteConfirmationProvider>
       </ThemeProvider>

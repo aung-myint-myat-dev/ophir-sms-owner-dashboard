@@ -2,9 +2,7 @@ import { useTable } from "@tanstack/react-table";
 import { features } from "./DataTableFeatures";
 import Input from "../../Ui/Input";
 import { useState } from "react";
-import Button from "../../Ui/Button";
-import { BiChevronLeft, BiChevronRight, BiChevronsLeft, BiChevronsRight } from "react-icons/bi";
-import Select, { SelectOption } from "../../Ui/Select";
+import Pagination from "./Pagination";
 
 export default function DataTable({
   columns,
@@ -102,7 +100,7 @@ export default function DataTable({
               <tr>
                 <td
                   colSpan={columns.length}
-                  className="h-11 px-4 text-center text-xs font-semibold text-muted-foreground"
+                  className="h-[46px] px-4 text-center text-base font-semibold text-muted-foreground"
                 >
                   No result.
                 </td>
@@ -112,53 +110,7 @@ export default function DataTable({
         </table>
 
         {/* Pagination */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border p-4">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <span>
-              Page {currentPage} of {pageCount || 1}
-            </span>
-
-            <div className="w-20">
-              <Select value={pagination.pageSize} onChange={(e) => table.setPageSize(Number(e.target.value))}>
-                {[5, 10, 20, 30, 40, 50].map((pageSize) => (
-                  <SelectOption key={pageSize} value={pageSize}>{pageSize}</SelectOption>
-                ))}
-              </Select>
-            </div>
-
-            <span>Rows / page</span>
-          </div>
-
-          <div className="flex items-center gap-1">
-            <Button
-              onClick={() => table.firstPage()}
-              disabled={!table.getCanPreviousPage()}
-            >
-              <BiChevronsLeft />
-            </Button>
-
-            <Button
-              onClick={() => table.previousPage()}
-              disabled={!table.getCanPreviousPage()}
-            >
-              <BiChevronLeft />
-            </Button>
-
-            <Button
-              onClick={() => table.nextPage()}
-              disabled={!table.getCanNextPage()}
-            >
-              <BiChevronRight />
-            </Button>
-
-            <Button
-              onClick={() => table.lastPage()}
-              disabled={!table.getCanNextPage()}
-            >
-              <BiChevronsRight />
-            </Button>
-          </div>
-        </div>
+        <Pagination table={table} />
       </div>
     </>
   );

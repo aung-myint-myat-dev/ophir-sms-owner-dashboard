@@ -5,7 +5,7 @@ export default function Card({
   className,
 }) {
   return (
-    <div className={`p-4 border rounded-xl w-full ${className} shadow-sm`}>
+    <div className={`p-4 border bg-card rounded-xl w-full ${className} shadow-sm`}>
       {title && description && (
         <div>
           <h3 className="text-xl font-semibold text-foreground">

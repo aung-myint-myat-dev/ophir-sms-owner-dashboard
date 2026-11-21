@@ -3,8 +3,8 @@ import { Link, usePage } from "@inertiajs/react"
 export default function NavGroup({ group }) {
   const { url } = usePage();
   return (
-    <div className="pb-2 border-b border-muted/50">
-      <h2 className="py-4 px-4 text-xs text-muted-foreground font-semibold">{group.title}</h2>
+    <div className="pb-4 border-b">
+      <h2 className="py-2 px-4 text-xs text-muted-foreground font-semibold">{group.title}</h2>
       <ul className="space-y-1">
         {group.children.map((item, index) => {
           const isActive = url.startsWith(item.href)

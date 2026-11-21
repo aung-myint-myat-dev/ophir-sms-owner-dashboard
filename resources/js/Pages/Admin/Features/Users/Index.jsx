@@ -1,35 +1,27 @@
-import { BiUser } from "react-icons/bi";
-import DataTable from "../../Components/App/DataTable/DataTable";
+import { BiBox, BiPlus, BiSearch } from "react-icons/bi";
 import PageHeader from "../../Components/App/PageHeader";
-import { users } from "../../Database/users";
 import AdminLayout from "../../Layouts/AdminLayout";
-import { columns } from "./Components/Columns";
-import Create from "./Create";
-import DeleteConfirmationModal from "../../Components/DeleteConfirmationModal";
-import Edit from "./Edit";
-import { useEffect, useMemo, useState } from "react";
-import useDeleteConfirmation from "../../Hooks/use-delete-confirmation";
+import { useEffect } from "react";
 import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
+import Input from "../../Components/Ui/Input";
+import Button from "../../Components/Ui/Button";
+import useUserList from "./hooks/use-user-list";
+import UserTable from "./components/user-table";
 
 export default function Index() {
   const { setBreadcrumbs } = useBreadcurmbs()
-  const [selectedUserId, setSelectedUserId] = useState(null)
-  const deleteConfirmation = useDeleteConfirmation();
 
-  const selectedUser = useMemo(() => {
-    return users.find((user) => user.id === selectedUserId) ?? null
-  }, [selectedUserId])
+  const {
+    users,
+    search,
+    loading,
+    setSearch,
+    handleDeleteUser,
+  } = useUserList()
 
-  const handleDelete = async (id) => {
-    deleteConfirmation.requestConfirmation();
-
-    // API Call here.
-  }
-
-  const handleEdit = async (id) => {
-    setSelectedUserId(id);
-  }
-
+  /**
+   * Page breadcrumb setup
+   */
   useEffect(() => {
     setBreadcrumbs([
       { label: "Users" }
@@ -37,28 +29,33 @@ export default function Index() {
 
     return () => setBreadcrumbs([])
   }, [setBreadcrumbs])
+
   return (
     <>
-      <PageHeader title="Users" description="View your users list here." icon={BiUser} />
+      {/* Page header */}
+      <PageHeader title="Users" description="View your users list here." />
 
+      {/* Page content */}
       <div className="mt-6">
-        <DataTable
-          columns={columns}
-          data={users}
-          searchKey="name"
-          filterPlaeholder="Filter by name..."
-          handleDelete={handleDelete}
-          handleEdit={handleEdit}>
-          <Create />
-        </DataTable>
-      </div>
 
-      <Edit
-        open={!!selectedUser}
-        user={selectedUser}
-        onClose={() => setSelectedUserId(null)}
-        onUpdate={console.log('hello')}
-      />
+        {/* Table action bar */}
+        <div className="flex items-center justify-between gap-4 mb-4">
+          {/* Filter search input */}
+          <div className="w-full max-w-sm">
+            <Input leftIcon={BiSearch} value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search user by name..." />
+          </div>
+
+          {/* Create form trigger */}
+          <Button icon={BiPlus}>New User</Button>
+        </div>
+
+        {/* DATA TABLE */}
+        <UserTable
+          users={users}
+          loading={loading}
+          onDelete={handleDeleteUser}
+        />
+      </div>
     </>
   )
 }

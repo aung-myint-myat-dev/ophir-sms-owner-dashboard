@@ -29,7 +29,7 @@ export default function Button({
     <button
       className={`
         inline-flex items-center justify-center gap-2
-        rounded-lg px-[19px] h-[38px]
+        rounded-lg px-[19px] h-[40px]
         text-sm font-semibold
         transition-colors duration-200
         focus-visible:outline-none focus-visible:ring-2
