@@ -1,4 +1,5 @@
 import { companies } from "../../../Database/companies";
+import { schools } from "../../../Database/schools";
 
 export async function getCompanies(searchKeyword = "") {
   await new Promise((resolve) => setTimeout(resolve, 300)); // Remove when call real api request.
@@ -7,8 +8,8 @@ export async function getCompanies(searchKeyword = "") {
    * Implement api request here.
    */
 
-  return companies.filter((company) =>
-    company.name.toLowerCase().includes(searchKeyword.toLowerCase())
+  return schools.filter((school) =>
+    school.name.toLowerCase().includes(searchKeyword.toLowerCase())
   );
 }
 

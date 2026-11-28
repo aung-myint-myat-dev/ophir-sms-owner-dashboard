@@ -16,6 +16,8 @@ export default function Index() {
     search,
     loading,
     setSearch,
+    handleViewCompany,
+    handleAddPackages,
     handleDeleteCompany,
   } = useCompanyList()
 
@@ -24,7 +26,7 @@ export default function Index() {
    */
   useEffect(() => {
     setBreadcrumbs([
-      { label: "Companies" }
+      { label: "Schools" }
     ])
 
     return () => setBreadcrumbs([])
@@ -46,13 +48,15 @@ export default function Index() {
           </div>
 
           {/* Create form trigger */}
-          <Button icon={BiPlus}>New Company</Button>
+          <Button icon={BiPlus}>New School</Button>
         </div>
 
         {/* DATA TABLE */}
         <CompanyTable
           companies={companies}
           loading={loading}
+          onView={handleViewCompany}
+          onAddPackages={handleAddPackages}
           onDelete={handleDeleteCompany}
         />
       </div>

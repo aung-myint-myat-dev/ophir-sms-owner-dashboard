@@ -23,7 +23,7 @@ export default function AdminLayout({ children }) {
     <BreadcrumbProvider>
       <ThemeProvider>
         <DeleteConfirmationProvider>
-          <div className="flex h-screen flex-col overflow-hidden p-2 bg-background">
+          <div className="flex h-screen flex-col overflow-hidden p-2 bg-card">
             <div className="flex min-h-0 flex-1 gap-2">
               <div className="w-52 shrink-0 overflow-hidden rounded-lg">
                 <Sidebar />

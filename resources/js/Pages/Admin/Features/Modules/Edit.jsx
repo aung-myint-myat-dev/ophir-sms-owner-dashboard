@@ -1,75 +1,76 @@
-import { useEffect, useState } from "react";
-import Button from "../../Components/Ui/Button";
-import Modal from "../../Components/Ui/Modal";
-import Field from "../../Components/Ui/Field";
-import Input from "../../Components/Ui/Input";
-import { handleChange } from "../../lib/utils";
+import { BiLoader } from "react-icons/bi"
+import Button from "../../Components/Ui/Button"
+import Field from "../../Components/Ui/Field"
+import Modal from "../../Components/Ui/Modal"
+import useModuleForm from "./hooks/use-module-form"
+import Input from "../../Components/Ui/Input"
+import { handleChange } from "../../lib/utils"
+import { EMPTY_MODULE_FORM, EMPTY_MODULE_FORM_ERRORS } from "./constants"
 
-export default function Edit({ 
-  open,
-  module,
+export default function Edit({
+  id,
+  isOpen,
   onClose,
-  onUpdate,
- }) {
-  
-  const [form, setForm] = useState({
-    name: '',
-  })
+  onSuccess,
+}) {
+  const {
+    form,
+    setForm,
+    errors,
+    setErrors,
+    loading,
+    handleSubmit,
+  } = useModuleForm(id)
 
-  useEffect(() => {
-    if (module) {
-      setForm((prev) => ({
-        ...prev,
-        name: module.name
-      }))
-    }
-  }, [module])
-
-  if (!module) {
-    return null;
+  const handleClose = () => {
+    setForm(EMPTY_MODULE_FORM)
+    setErrors(EMPTY_MODULE_FORM_ERRORS)
+    onClose()
   }
 
-  return (
-    <>
-      <Modal
-        open={open}
-        onClose={onClose}
-        title="Edit Module"
-        description="Edit your module here."
-        size="md"
-        footer={
-          <>
-            <Button
-              onClick={onClose}
-              variant="secondary"
-            >
-              Cancel
-            </Button>
+  const handleSave = async () => {
+    const success = await handleSubmit(onSuccess);
+    if (success) handleClose();
+  }
 
-            <Button
-              onClick={onUpdate}
-            >
-              Update
-            </Button>
-          </>
-        }
-      >
-        <div className="space-y-4">
-          <Field
-            label="Module Name"
-            htmlFor="name"
-            required
+  if (!isOpen) return null;
+
+  return (
+    <Modal
+      open={isOpen}
+      onClose={handleClose}
+      title="Update Module"
+      description="Edit your module here."
+      size="md"
+      footer={
+        <>
+          <Button onClick={onClose} variant="secondary">
+            Cancel
+          </Button>
+
+          <Button
+            onClick={handleSave}
           >
-            <Input
-              id="name"
-              name="name"
-              placeholder="Enter module name"
-              value={form.name ?? ""}
-              onChange={(e) => handleChange(e, setForm)}
-            />
-          </Field>
-        </div>
-      </Modal>
-    </>
-  )
+            {loading && (
+              <BiLoader className="animate-spin" />
+            )}
+
+            {loading ? 'Updating...' : 'Update'}
+          </Button>
+        </>
+      }
+    >
+      <div className="space-y-4">
+        <Field label="Module Name" htmlFor="name" required error={errors.name}>
+          <Input
+            id="name"
+            name="name"
+            value={form?.name ?? ""}
+            onChange={(e) => handleChange(e, setForm)}
+            placeholder="Enter module name."
+          />
+        </Field>
+      </div>
+    </Modal>
+  );
 }

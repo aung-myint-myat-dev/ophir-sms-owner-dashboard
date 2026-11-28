@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import useDeleteConfirmation from "../../../Hooks/use-delete-confirmation";
 import { deleteCompany, getCompanies } from "../api/company-api";
+import { router } from "@inertiajs/react";
+import { route } from "ziggy-js";
 
 export default function useCompanyList() {
   const [companies, setCompanies] = useState([]);
@@ -42,6 +44,14 @@ export default function useCompanyList() {
     });
   };
 
+  const handleViewCompany = (id) => {
+    router.get(route("admin.companies.view", id))
+  }
+
+  const handleAddPackages = (id) => {
+    router.get(route("admin.companies.addPackages", id))
+  }
+
   useEffect(() => {
     const timer = setTimeout(() => {
       fetchCompanies(search);
@@ -55,6 +65,8 @@ export default function useCompanyList() {
     loading,
     search,
     setSearch,
+    handleViewCompany,
+    handleAddPackages,
     handleDeleteCompany,
   }
 }

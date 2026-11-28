@@ -1,83 +1,57 @@
+import { companies } from "./companies";
+import { modulePackagePlans } from "./modulePackagePlans";
+import { modulePackages } from "./modulePackages";
+import { modules } from "./modules";
+import { packages } from "./packages";
+import { plans } from "./plans";
 
+// Subscriptions
 export const subscriptions = [
   {
     id: 1,
-    company_package_plan_id: 1,
-    
-    price: 250000,
-    discount: 0,
-    total: 250000,
-
-    contract_date: "2026-01-01",
-    expire_on: "2027-01-01",
-
+    company_id: 1,
+    module_package_plan_id: 1,
+    price: 1200000,
+    discount_amount: 100000,
+    total_amount: 1100000,
+    subscribed_at: "2026-01-01",
+    expired_at: "2027-01-01",
     status: "active",
-
-    created_at: "2026-01-01T09:00:00",
-    updated_at: "2026-01-01T09:00:00",
   },
   {
     id: 2,
-    company_package_plan_id: 1,
-
-    price: 180000,
-    discount: 10000,
-    total: 170000,
-
-    contract_date: "2026-03-15",
-    expire_on: "2027-03-15",
-
+    company_id: 1,
+    module_package_plan_id: 2,
+    price: 500000,
+    discount_amount: 0,
+    total_amount: 500000,
+    subscribed_at: "2026-04-01",
+    expired_at: "2027-04-01",
     status: "active",
-
-    created_at: "2026-03-15T10:30:00",
-    updated_at: "2026-03-15T10:30:00",
   },
   {
     id: 3,
-    company_package_plan_id: 2,
-
-    price: 120000,
-    discount: 0,
-    total: 120000,
-
-    contract_date: "2026-11-01",
-    expire_on: "2027-11-01",
-
+    company_id: 2,
+    module_package_plan_id: 3,
+    price: 800000,
+    discount_amount: 50000,
+    total_amount: 750000,
+    subscribed_at: "2026-02-15",
+    expired_at: "2027-02-15",
     status: "pending",
-
-    created_at: "2026-11-01T08:30:00",
-    updated_at: "2026-11-01T08:30:00",
-  },
-  {
-    id: 4,
-    company_package_plan_id: 3,
-
-    price: 300000,
-    discount: 20000,
-    total: 280000,
-
-    contract_date: "2025-01-01",
-    expire_on: "2026-01-01",
-
-    status: "expired",
-
-    created_at: "2025-01-01T09:00:00",
-    updated_at: "2026-01-01T09:00:00",
-  },
-  {
-    id: 5,
-    company_package_plan_id: 4,
-
-    price: 200000,
-    discount: 0,
-    total: 200000,
-
-    contract_date: "2026-06-01",
-    expire_on: "2027-06-01",
-
-    status: "cancelled",
-
-    created_at: "2026-06-01T11:00:00",
-    updated_at: "2026-07-01T14:00:00",
   },
 ];
+
+
+export const getCompanyName = (companyId) => {
+  return companies.find((company) => company.id === companyId).name ?? '';
+}
+
+export const getModulePackagePlanNames = (modulePackagePlanId) => {
+  const modulePackagePlan = modulePackagePlans.find((mpp) => mpp.id === modulePackagePlanId)
+  const modulePackage = modulePackages.find((mp) => mp.id === modulePackagePlan.module_package_id)
+  const moduleName = modules.find((module) => module.id === modulePackage.module_id).name ?? ''
+  const packageName = packages.find((pkg) => pkg.id === modulePackage.package_id).name ?? ''
+  const planName = plans.find((plan) => plan.id === modulePackagePlan.plan_id).name ?? ''
+  return `${moduleName} / ${packageName} / ${planName}`;
+}

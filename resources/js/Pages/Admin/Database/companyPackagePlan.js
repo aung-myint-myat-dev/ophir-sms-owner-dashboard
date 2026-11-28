@@ -1,4 +1,4 @@
-export const companyPackagePlans = [
+export const companyModulePackagePlans = [
   {
     id: 1,
     company_id: 1,

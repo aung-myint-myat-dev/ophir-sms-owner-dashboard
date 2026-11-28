@@ -1,10 +1,13 @@
 import { BiPencil, BiTrash } from "react-icons/bi"
 import { Table, TableActionButton, TableActionButtonGroup, TableBody, TableCell, TableHead, TableHeader, TableRow, TableRowHeader } from "../../../Components/Ui/Table"
 import { TableSkeleton } from "../../../Components/Ui/TableSkeleton"
+import { LuEye, LuPackagePlus } from "react-icons/lu"
 
 export default function ModuleTable({
   modules,
   loading,
+  onView,
+  onAddPackage,
   onEdit,
   onDelete,
 }) {
@@ -24,7 +27,7 @@ export default function ModuleTable({
       <TableBody>
         {modules.length > 0 ? (
           modules.map((module, index) => (
-            <TableRow key={module.id}>
+            <TableRow key={index}>
               <TableCell className="text-muted-foreground text-center">
                 {index + 1}
               </TableCell>
@@ -36,8 +39,20 @@ export default function ModuleTable({
               <TableCell>
                 <TableActionButtonGroup>
                   <TableActionButton
+                    icon={LuEye}
+                    onClick={() => onView(module.id)}
+                    className="hover:bg-yellow-500/10 hover:text-yellow-500"
+                  />
+
+                  <TableActionButton
+                    icon={LuPackagePlus}
+                    onClick={() => onAddPackage(module.id)}
+                    className="hover:bg-green-500/10 hover:text-green-500"
+                  />
+
+                  <TableActionButton
                     icon={BiPencil}
-                    onClick={() => onEdit(module)}
+                    onClick={() => onEdit(module.id)}
                     className="hover:bg-primary/10 hover:text-primary"
                   />
 

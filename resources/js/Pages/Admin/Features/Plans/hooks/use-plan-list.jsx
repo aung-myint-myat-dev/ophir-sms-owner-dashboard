@@ -55,6 +55,7 @@ export default function usePlanList() {
     loading,
     search,
     setSearch,
+    refetch: fetchPlans,
     handleDeletePlan,
   }
 }

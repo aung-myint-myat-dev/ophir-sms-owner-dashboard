@@ -35,7 +35,7 @@ export default function PlanTable({
                 <TableActionButtonGroup>
                   <TableActionButton
                     icon={BiPencil}
-                    onClick={() => onEdit(plan)}
+                    onClick={() => onEdit(plan.id)}
                     className="hover:bg-primary/10 hover:text-primary"
                   />
 

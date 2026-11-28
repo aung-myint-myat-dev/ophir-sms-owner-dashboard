@@ -129,7 +129,7 @@ export default function AddPackages({ id }) {
     <div className="flex min-h-0 gap-4 overflow-hidden">
 
       {/* LEFT: PACKAGE CHOOSE SECTION */}
-      <section className="min-w-0 max-h-[calc(100vh-250px)] flex-1 overflow-hidden">
+      <section className="min-w-0 max-h-[calc(100vh-150px)] flex-1 overflow-hidden">
         <Card
           title="Add packages"
           description="Follow these steps to add packages."

@@ -1,25 +1,30 @@
-import { BiPencil, BiTrash } from "react-icons/bi"
+import { BiGitBranch, BiTrash } from "react-icons/bi"
 import { Table, TableActionButton, TableActionButtonGroup, TableBody, TableCell, TableHead, TableHeader, TableRow, TableRowHeader } from "../../../Components/Ui/Table"
 import { TableSkeleton } from "../../../Components/Ui/TableSkeleton"
 import { formatCurrency } from "../../../lib/utils"
+import { getCompanyName } from "../../../Database/subscriptions"
+import ModulePackagePlanNameCell from "./ModulePackagePlanNameCell"
+import { TbArrowsUpDown } from "react-icons/tb"
+import { LuEye } from "react-icons/lu"
 
 export default function SubscriptionTable({
   subscriptions,
   loading,
   onEdit,
   onDelete,
+  onViewLogs,
 }) {
-  return loading ? <TableSkeleton columns={7} /> : (
+  return loading ? <TableSkeleton columns={8} /> : (
 
     <Table>
       <TableHeader>
         <TableRowHeader>
           <TableHead className="w-[80px] text-center">No.</TableHead>
           <TableHead>Company Name</TableHead>
+          <TableHead className="ps-6">Item</TableHead>
           <TableHead className="text-right">Price</TableHead>
-          <TableHead className="text-right">Discount</TableHead>
-          <TableHead>Expire On</TableHead>
-          <TableHead>Status</TableHead>
+          <TableHead>Subscribet At</TableHead>
+          <TableHead className="text-center">Status</TableHead>
           <TableHead className="text-center">
             Actions
           </TableHead>
@@ -35,33 +40,37 @@ export default function SubscriptionTable({
               </TableCell>
 
               <TableCell className="font-medium">
-                {subscription.company_package_plan_id}
+                {getCompanyName(subscription.company_id)}
+              </TableCell>
+
+
+              <TableCell className="font-medium">
+                <ModulePackagePlanNameCell modulePackagePlanID={subscription.module_package_plan_id} />
               </TableCell>
 
               <TableCell className="font-medium text-right">
                 {formatCurrency(subscription.price)}
               </TableCell>
 
-              <TableCell className="font-medium text-right">
-                {formatCurrency(subscription.discount)}
-              </TableCell>
-
-
               <TableCell className="font-medium">
-                {subscription.expire_on}
+                {subscription.subscribed_at}
               </TableCell>
 
-
-              <TableCell className="font-medium capitalize">
+              <TableCell className="font-medium capitalize text-sm text-center">
                 {subscription.status}
               </TableCell>
 
               <TableCell className="text-right">
                 <TableActionButtonGroup>
                   <TableActionButton
-                    icon={BiPencil}
+                    icon={TbArrowsUpDown}
                     onClick={() => onEdit(subscription)}
-                    className="hover:bg-primary/10 hover:text-primary"
+                    className="hover:bg-orange-500/10 hover:text-orange-500"
+                  />
+                  <TableActionButton
+                    icon={LuEye}
+                    onClick={() => onViewLogs(subscription)}
+                    className="hover:bg-orange-500/10 hover:text-orange-500"
                   />
 
                   <TableActionButton

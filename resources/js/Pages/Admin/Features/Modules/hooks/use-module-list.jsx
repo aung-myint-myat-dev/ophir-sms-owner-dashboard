@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { deleteModule, getModules } from "../api/module-api";
 import { toast } from "react-toastify";
 import useDeleteConfirmation from "../../../Hooks/use-delete-confirmation";
+import { router } from "@inertiajs/react";
+import { route } from "ziggy-js";
 
 export default function useModuleList() {
   const [modules, setModules] = useState([]);
@@ -42,6 +44,10 @@ export default function useModuleList() {
     });
   };
 
+  const handleAddPackage = (id) => {
+    router.get(route("admin.modules.module.addPackage", id))
+  }
+
   useEffect(() => {
     const timer = setTimeout(() => {
       fetchModules(search);
@@ -54,8 +60,10 @@ export default function useModuleList() {
     modules,
     loading,
     search,
-    
+
+    refetch: fetchModules,
     setSearch,
+    handleAddPackage,
     handleDeleteModule,
   }
 }
