@@ -12,3 +12,10 @@ export const EMPTY_SCHOOL_FORM_ERROR = {
   address: "",
   phone_number: "",
 }
+
+export const SCHOOL_INFORMATION_FIELDS = [
+  { key: "name", label: "School Name" },
+  { key: "email", label: "Email Address" },
+  { key: "address", label: "Address" },
+  { key: "phone_number", label: "Phone Number" },
+]

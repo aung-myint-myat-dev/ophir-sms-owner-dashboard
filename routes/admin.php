@@ -16,11 +16,11 @@ Route::prefix('admin')->group(function () {
         return Inertia::render('Admin/Features/Schools/Index');
     })->name('admin.schools');
 
-    // Route::get('schools/{id}', function (string $id) {
-    //     return Inertia::render('Admin/Features/Schools/View', [
-    //         'id' => $id,
-    //     ]);
-    // })->name('admin.schools.view');
+    Route::get('schools/{id}', function (string $id) {
+        return Inertia::render('Admin/Features/Schools/View', [
+            'id' => $id,
+        ]);
+    })->name('admin.schools.view');
 
     Route::get('users', function () {
         return Inertia::render('Admin/Features/Users/Index');
@@ -43,6 +43,18 @@ Route::prefix('admin')->group(function () {
     Route::get('packages', function () {
         return Inertia::render('Admin/Features/Packages/Index');
     })->name('admin.packages');
+
+    Route::get('packages/{id}/add-pricings', function (string $id) {
+        return Inertia::render('Admin/Features/Packages/AddPricings', [
+            'id' => $id,
+        ]);
+    })->name('admin.packages.addPricings');
+
+    Route::get('packages/{id}', function (string $id) {
+        return Inertia::render('Admin/Features/Packages/View', [
+            'id' => $id,
+        ]);
+    })->name('admin.packages.view');
 
     Route::get('plans', function () {
         return Inertia::render('Admin/Features/Plans/Index');

@@ -7,6 +7,8 @@ export function validateForm(form) {
 
   if (!form.email.trim()) {
     errors.email = "Email is required."
+  } else if (!/^\S+@\S+\.\S+$/.test(form.email.trim())) {
+    errors.email = "Enter valid email."
   }
 
   if (!form.address.trim()) {

@@ -43,11 +43,7 @@ export default function useList() {
   };
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      fetchData(search);
-    }, 300);
-
-    return () => clearTimeout(timer);
+    fetchData()
   }, [search])
 
   return {

@@ -1,12 +1,12 @@
-import { BiPackage, BiPlus, BiSearch } from "react-icons/bi";
+import { BiPackage, BiSearch } from "react-icons/bi";
 import PageHeader from "../../Components/App/PageHeader";
-import Button from "../../Components/Ui/Button";
 import AdminLayout from "../../Layouts/AdminLayout";
 import { useEffect } from "react";
+import { router } from "@inertiajs/react";
 import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
 import Input from "../../Components/Ui/Input";
 import usePackageList from "./hooks/use-package-list";
-import PackageTable from "./Components/package-table";
+import PackageTable from "./components/package-table";
 
 export default function Index() {
   const { setBreadcrumbs } = useBreadcurmbs()
@@ -16,7 +16,6 @@ export default function Index() {
     loading,
     search,
     setSearch,
-    handleDeletePackage,
   } = usePackageList()
 
   /**
@@ -45,16 +44,14 @@ export default function Index() {
           <div className="w-full max-w-sm">
             <Input leftIcon={BiSearch} value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search package by name..." />
           </div>
-
-          {/* Create form trigger */}
-          <Button icon={BiPlus}>New Packagee</Button>
         </div>
 
         {/* DATA TABLE */}
         <PackageTable
           packages={packages}
           loading={loading}
-          onDelete={handleDeletePackage}
+          onView={(id) => router.visit(`/admin/packages/${id}`)}
+          onPricing={(pkg) => router.visit(`/admin/packages/${pkg.id}/add-pricings`)}
         />
       </div>
     </>

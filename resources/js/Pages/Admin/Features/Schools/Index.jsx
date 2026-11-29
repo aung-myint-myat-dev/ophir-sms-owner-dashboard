@@ -2,12 +2,14 @@ import { BiPlus, BiSearch } from "react-icons/bi";
 import PageHeader from "../../Components/App/PageHeader";
 import AdminLayout from "../../Layouts/AdminLayout";
 import { useEffect, useState } from "react";
+import { router } from "@inertiajs/react";
 import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
 import Input from "../../Components/Ui/Input";
 import Button from "../../Components/Ui/Button";
 import useList from "./hooks/use-list";
 import DataTable from "./components/data-table";
 import Create from "./Create";
+import Edit from "./Edit";
 
 export default function Index() {
   const { setBreadcrumbs } = useBreadcurmbs()
@@ -22,6 +24,11 @@ export default function Index() {
   } = useList()
 
   const [showCreateForm, setShowCreateForm] = useState(false)
+  const [editingSchoolId, setEditingSchoolId] = useState(null)
+
+  const handleEdit = (id) => {
+    setEditingSchoolId(id)
+  }
 
   /**
    * Page breadcrumb setup
@@ -62,6 +69,8 @@ export default function Index() {
         <DataTable
           data={data}
           loading={loading}
+          onView={(id) => router.visit(`/admin/schools/${id}`)}
+          onEdit={handleEdit}
           onDelete={handleDelete}
         />
       </div>
@@ -69,6 +78,13 @@ export default function Index() {
       <Create
         isOpen={showCreateForm}
         onClose={() => setShowCreateForm(false)}
+        onSuccess={refetch}
+      />
+
+      <Edit
+        id={editingSchoolId}
+        isOpen={!!editingSchoolId}
+        onClose={() => setEditingSchoolId(null)}
         onSuccess={refetch}
       />
     </>

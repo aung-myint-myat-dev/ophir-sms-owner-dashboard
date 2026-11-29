@@ -1,131 +1,66 @@
-import { useEffect, useState } from "react";
 import Button from "../../Components/Ui/Button";
 import Modal from "../../Components/Ui/Modal";
 import Field from "../../Components/Ui/Field";
 import Input from "../../Components/Ui/Input";
-import { handleChange } from "../../lib/utils";
 import Select, { SelectOption } from "../../Components/Ui/Select";
+import { schools } from "../../Database/schools";
+import { handleChange } from "../../lib/utils";
+import { BiLoader } from "react-icons/bi";
+import useForm from "./hooks/use-form";
+import { EMPTY_USER_FORM, EMPTY_USER_FORM_ERROR } from "./libs/constants";
 
-export default function Edit({
-  open,
-  user,
-  onClose,
-  onUpdate,
-}) {
+export default function Edit({ id, isOpen, onClose, onSuccess }) {
+  const { form, setForm, errors, setErrors, loading, handleSubmit } = useForm(id);
 
-  const [form, setForm] = useState({
-    name: '',
-    username: '',
-    email: '',
-  })
+  const handleClose = () => {
+    setForm(EMPTY_USER_FORM);
+    setErrors(EMPTY_USER_FORM_ERROR);
+    onClose();
+  };
 
-  useEffect(() => {
-    if (user) {
-      setForm((prev) => ({
-        ...prev,
-        name: user.name,
-        email: user.email,
-        username: user.username,
-      }))
-    }
-  }, [user])
+  const handleSave = async () => {
+    const success = await handleSubmit(onSuccess);
+    if (success) handleClose();
+  };
 
-  if (!user) {
-    return null;
-  }
+  if (!isOpen) return null;
 
   return (
-    <>
-      <Modal
-        open={open}
-        onClose={onClose}
-        title="Edit User"
-        description="Edit your user here."
-        size="md"
-        footer={
-          <>
-            <Button
-              onClick={onClose}
-              variant="secondary"
-            >
-              Cancel
-            </Button>
+    <Modal
+      open={isOpen}
+      onClose={handleClose}
+      title="Edit User"
+      description="Edit your user here."
+      size="md"
+      footer={
+        <>
+          <Button onClick={handleClose} variant="secondary">Cancel</Button>
+          <Button onClick={handleSave} disabled={loading}>
+            {loading && <BiLoader className="animate-spin" />}
+            {loading ? "Updating..." : "Update"}
+          </Button>
+        </>
+      }
+    >
+      <div className="space-y-4">
+        <Field label="School" htmlFor="school_id" required error={errors.school_id}>
+          <Select id="school_id" name="school_id" value={form.school_id} onChange={(e) => handleChange(e, setForm)} placeholder="Select school" error={errors.school_id}>
+            {schools.map((school) => <SelectOption key={school.id} value={school.id}>{school.name}</SelectOption>)}
+          </Select>
+        </Field>
 
-            <Button
-              onClick={onUpdate}
-            >
-              Update
-            </Button>
-          </>
-        }
-      >
-        <div className="space-y-4">
-          <Field
-            label="Company"
-            htmlFor="company"
-            required
-          >
-            <Select
-              // onChange={(e) => setRole(e.target.value)}
-              placeholder="Select company"
-            >
-              <SelectOption value="admin">
-                Admin
-              </SelectOption>
+        <Field label="Name" htmlFor="name" required error={errors.name}>
+          <Input id="name" name="name" value={form.name} onChange={(e) => handleChange(e, setForm)} placeholder="Enter name." />
+        </Field>
 
-              <SelectOption value="customer">
-                Customer
-              </SelectOption>
+        <Field label="Username" htmlFor="username" required error={errors.username}>
+          <Input id="username" name="username" value={form.username} onChange={(e) => handleChange(e, setForm)} placeholder="Enter username." />
+        </Field>
 
-              <SelectOption value="employee">
-                Employee
-              </SelectOption>
-            </Select>
-          </Field>
-
-          <Field
-            label="Name"
-            htmlFor="name"
-            required
-          >
-            <Input
-              id="name"
-              name="name"
-              placeholder="Enter user name"
-              value={form.name ?? ""}
-              onChange={(e) => handleChange(e, setForm)}
-            />
-          </Field>
-
-          <Field
-            label="Username"
-            htmlFor="username"
-            required
-          >
-            <Input
-              id="username"
-              name="username"
-              placeholder="Enter user username"
-              value={form.username ?? ""}
-              onChange={(e) => handleChange(e, setForm)}
-            />
-          </Field>
-
-          <Field
-            label="Email"
-            htmlFor="email"
-            required
-          >
-            <Input
-              id="email"
-              name="email"
-              placeholder="Enter user email"
-              value={form.email ?? ""}
-              onChange={(e) => handleChange(e, setForm)}
-            />
-          </Field>
-        </div>
-      </Modal>
-    </>
-  )
+        <Field label="Email" htmlFor="email" required error={errors.email}>
+          <Input id="email" name="email" type="email" value={form.email} onChange={(e) => handleChange(e, setForm)} placeholder="Enter email." />
+        </Field>
+      </div>
+    </Modal>
+  );
 }

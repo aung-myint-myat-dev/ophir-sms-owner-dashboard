@@ -1,10 +1,12 @@
 import { BiPencil, BiTrash } from "react-icons/bi"
 import { Table, TableActionButton, TableActionButtonGroup, TableBody, TableCell, TableHead, TableHeader, TableRow, TableRowHeader } from "../../../Components/Ui/Table"
 import { TableSkeleton } from "../../../Components/Ui/TableSkeleton"
+import { LuEye } from "react-icons/lu"
 
 export default function UserTable({
   users,
   loading,
+  onView,
   onEdit,
   onDelete,
 }) {
@@ -14,7 +16,7 @@ export default function UserTable({
       <TableHeader>
         <TableRowHeader>
           <TableHead className="w-[80px] text-center">No.</TableHead>
-          <TableHead>Company Name</TableHead>
+          <TableHead>School Name</TableHead>
           <TableHead>Name</TableHead>
           <TableHead>User Name</TableHead>
           <TableHead>Phone Number</TableHead>
@@ -24,7 +26,7 @@ export default function UserTable({
       </TableHeader>
 
       <TableBody>
-        {users.length > 0 ? (
+        {users?.length > 0 ? (
           users.map((user, index) => (
             <TableRow key={user.id}>
               <TableCell className="text-muted-foreground text-center">
@@ -32,7 +34,7 @@ export default function UserTable({
               </TableCell>
 
               <TableCell className="font-medium">
-                {user.company_name}
+                {user.school_name}
               </TableCell>
 
               <TableCell className="font-medium">
@@ -44,7 +46,7 @@ export default function UserTable({
               </TableCell>
 
               <TableCell className="font-medium">
-                {user.phone ?? '0988998987'}
+                {user.phone_number}
               </TableCell>
 
               <TableCell className="font-medium">
@@ -54,8 +56,15 @@ export default function UserTable({
               <TableCell>
                 <TableActionButtonGroup>
                   <TableActionButton
+                    icon={LuEye}
+                    onClick={() => onView(user.id)}
+                    aria-label={`View ${user.name}`}
+                    className="hover:bg-primary/10 hover:text-primary"
+                  />
+
+                  <TableActionButton
                     icon={BiPencil}
-                    onClick={() => onEdit(user)}
+                    onClick={() => onEdit(user.id)}
                     className="hover:bg-primary/10 hover:text-primary"
                   />
 
@@ -71,7 +80,7 @@ export default function UserTable({
         ) : (
           <TableRow>
             <TableCell
-              colSpan={4}
+              colSpan={7}
               className="h-20 text-center font-semibold text-muted-foreground"
             >
               No user found.

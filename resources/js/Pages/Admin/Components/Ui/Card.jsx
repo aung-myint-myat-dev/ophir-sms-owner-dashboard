@@ -1,3 +1,5 @@
+import { cn } from "cn";
+
 export default function Card({
   title,
   description,
@@ -5,7 +7,7 @@ export default function Card({
   className,
 }) {
   return (
-    <div className={`p-4 border bg-card rounded-xl w-full ${className} shadow-sm`}>
+    <div className={cn('p-6 border bg-card rounded-xl w-full shadow-sm', className)}>
       {title && description && (
         <div>
           <h3 className="text-xl font-semibold text-foreground">

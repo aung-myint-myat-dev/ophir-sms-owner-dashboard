@@ -48,16 +48,16 @@ export default function useForm(id) {
     try {
       isEdit ? await update(id, form) : await store(form)
       if (onSuccess) await onSuccess();
-      toast.success("Resource created successfully.")
+      toast.success(`Resource ${isEdit ? 'updated' : 'created'} successfully.`)
       return true;
     } catch (error) {
       console.error(
-        "Error occured while storing data.",
+        `Error occured while ${isEdit ? 'updating' : 'storing'} data.`,
         error.response?.data || error
       );
       toast.error(
         error.response?.data?.message ||
-        "Failed to store datas."
+        `Failed to ${isEdit ? 'update' : 'store'} data.`
       );
     } finally {
       setLoading(false)

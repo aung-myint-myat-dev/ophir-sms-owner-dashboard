@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import useDeleteConfirmation from "../../../Hooks/use-delete-confirmation";
-import { deleteUser, getUsers } from "../api/user-api";
+import { all, destroy } from "../api/user-api";
 
 export default function useUserList() {
   const [users, setUsers] = useState([]);
@@ -12,11 +12,11 @@ export default function useUserList() {
   const fetchUsers = async (searchKeyword = "") => {
     setLoading(true);
     try {
-      const data = await getUsers(searchKeyword);
+      const data = await all(searchKeyword);
       setUsers(data)
     } catch (error) {
       console.error(
-        "Error occured white fetching users.",
+        "Error occurred while fetching users.",
         error.response?.data || error
       );
       toast.error(
@@ -35,9 +35,14 @@ export default function useUserList() {
       title: `Are you sure you want to delete ${user.name}?`,
       description: "This action cannot be undone.",
       onConfirm: async () => {
-        await deleteUser(user.id);
-        toast.success("User deleted successfully.");
-        await fetchUsers(search);
+        try {
+          await destroy(user.id);
+          toast.success("User deleted successfully.");
+          await fetchUsers(search);
+        } catch (error) {
+          console.error("Error occurred while deleting user.", error.response?.data || error);
+          toast.error(error.response?.data?.message || "Failed to delete user.");
+        }
       },
     });
   };
@@ -55,6 +60,7 @@ export default function useUserList() {
     loading,
     search,
     setSearch,
+    refetch: fetchUsers,
     handleDeleteUser,
   }
 }

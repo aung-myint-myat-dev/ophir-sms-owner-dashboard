@@ -1,12 +1,16 @@
-import { BiBox, BiPlus, BiSearch } from "react-icons/bi";
+import { BiPlus, BiSearch } from "react-icons/bi";
 import PageHeader from "../../Components/App/PageHeader";
 import AdminLayout from "../../Layouts/AdminLayout";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
 import Input from "../../Components/Ui/Input";
 import Button from "../../Components/Ui/Button";
 import useUserList from "./hooks/use-user-list";
 import UserTable from "./components/user-table";
+import Create from "./Create";
+import Edit from "./Edit";
+import useUserDetail from "./hooks/use-user-detail";
+import View from "./View";
 
 export default function Index() {
   const { setBreadcrumbs } = useBreadcurmbs()
@@ -17,7 +21,20 @@ export default function Index() {
     loading,
     setSearch,
     handleDeleteUser,
+    refetch,
   } = useUserList()
+
+  const [showCreateForm, setShowCreateForm] = useState(false)
+  const [editingUserId, setEditingUserId] = useState(null)
+  const {
+    selectedUserId,
+    selectedUser,
+    isOpen: isViewOpen,
+    loading: viewLoading,
+    notFound: viewNotFound,
+    openUser,
+    closeModal,
+  } = useUserDetail()
 
   /**
    * Page breadcrumb setup
@@ -46,16 +63,40 @@ export default function Index() {
           </div>
 
           {/* Create form trigger */}
-          <Button icon={BiPlus}>New User</Button>
+          <Button icon={BiPlus} onClick={() => setShowCreateForm(true)}>New User</Button>
         </div>
 
         {/* DATA TABLE */}
         <UserTable
           users={users}
           loading={loading}
+          onView={openUser}
+          onEdit={setEditingUserId}
           onDelete={handleDeleteUser}
         />
       </div>
+
+      <Create
+        isOpen={showCreateForm}
+        onClose={() => setShowCreateForm(false)}
+        onSuccess={refetch}
+      />
+
+      <Edit
+        id={editingUserId}
+        isOpen={editingUserId !== null}
+        onClose={() => setEditingUserId(null)}
+        onSuccess={refetch}
+      />
+
+      <View
+        isOpen={isViewOpen}
+        userId={selectedUserId}
+        user={selectedUser}
+        loading={viewLoading}
+        notFound={viewNotFound}
+        onClose={closeModal}
+      />
     </>
   )
 }
