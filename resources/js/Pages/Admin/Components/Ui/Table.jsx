@@ -70,7 +70,7 @@ export function TableHead({
   return (
     <th
       className={cn(
-        "h-[46px] px-4 text-sm font-semibold uppercase tracking-wide text-muted-foreground",
+        "h-[46px] px-4 text-sm font-semibold tracking-wider text-muted-foreground",
         className
       )}
       {...props}

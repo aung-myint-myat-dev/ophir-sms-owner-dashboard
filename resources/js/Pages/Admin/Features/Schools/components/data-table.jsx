@@ -29,7 +29,7 @@ export default function DataTable({
           data.map((row, index) => (
             <TableRow key={row.id}>
               <TableCell className="text-muted-foreground text-center">
-                #{index + 1}
+                {index + 1}
               </TableCell>
 
               <TableCell className="font-medium">

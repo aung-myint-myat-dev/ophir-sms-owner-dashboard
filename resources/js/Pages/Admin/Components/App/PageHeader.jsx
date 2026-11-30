@@ -1,5 +1,3 @@
-import { BiBuilding } from "react-icons/bi";
-
 export default function PageHeader({ title, description}) {
   return (
     <header className="px-2 rounded-lg flex items-center justify-between">

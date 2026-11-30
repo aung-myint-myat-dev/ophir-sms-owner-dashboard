@@ -22,6 +22,18 @@ Route::prefix('admin')->group(function () {
         ]);
     })->name('admin.schools.view');
 
+    Route::get('contracts', function () {
+        return Inertia::render('Admin/Features/Contracts/Index');
+    })->name('admin.contracts');
+
+    Route::get('contracts/{id}/print', function (string $id) {
+        return Inertia::render('Admin/Features/Contracts/Print', ['id' => $id]);
+    })->name('admin.contracts.print');
+
+    Route::get('contracts/{id}', function (string $id) {
+        return Inertia::render('Admin/Features/Contracts/View', ['id' => $id]);
+    })->name('admin.contracts.view');
+
     Route::get('users', function () {
         return Inertia::render('Admin/Features/Users/Index');
     })->name('admin.users');
