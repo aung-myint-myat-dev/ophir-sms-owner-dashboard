@@ -2,6 +2,7 @@ export const schools = [
   {
     id: 1,
     name: "Bright Future International School",
+    contact_person: "May Thiri",
     email: "brightfuture@gmail.com",
     address: "123/23 Main Street, Yangon",
     phone_number: "099909989899",
@@ -9,6 +10,7 @@ export const schools = [
   {
     id: 2,
     name: "Global Star International School",
+    contact_person: "Aung Min",
     email: "globalstar@gmail.com",
     address: "45 Pyay Road, Yangon",
     phone_number: "099876543210",
@@ -16,6 +18,7 @@ export const schools = [
   {
     id: 3,
     name: "Golden Academy School",
+    contact_person: "Htet Htet",
     email: "goldenacademy@gmail.com",
     address: "78 Bogyoke Road, Mandalay",
     phone_number: "09456789123",
@@ -23,6 +26,7 @@ export const schools = [
   {
     id: 4,
     name: "Green Valley Private School",
+    contact_person: "Ei Mon",
     email: "greenvalley@gmail.com",
     address: "12 Insein Road, Yangon",
     phone_number: "099123456789",
@@ -30,6 +34,7 @@ export const schools = [
   {
     id: 5,
     name: "Future Vision International School",
+    contact_person: "Kyaw Zin",
     email: "futurevision@gmail.com",
     address: "56 University Avenue, Yangon",
     phone_number: "097654321098",

@@ -31,7 +31,7 @@ export async function show(id) {
 export async function store(data) {
   await delay();
   const nextId = contracts.reduce((max, contract) => Math.max(max, Number(contract.id) || 0), 0) + 1;
-  const contract = { previous_contract_id: null, ...data, id: nextId };
+  const contract = { previous_contract_id: null, billing_cycle_months: 1, ...data, id: nextId };
   contracts.push(contract);
   return contract;
 }
@@ -55,6 +55,7 @@ export async function renewContract(contractId, payload) {
     package_id: previous.package_id,
     school_id: previous.school_id,
     previous_contract_id: previous.id,
+    billing_cycle_months: previous.billing_cycle_months ?? 1,
     status,
   };
   contracts.push(renewed);

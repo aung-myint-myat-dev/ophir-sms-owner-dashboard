@@ -1,7 +1,6 @@
 import { BiBox, BiBuilding, BiBuildingHouse, BiCard, BiChart, BiCreditCard, BiDollar, BiGrid, BiLayout, BiMoney, BiPackage, BiSolidDashboard, BiUser } from "react-icons/bi"
 import NavGroup from "./NavGroup"
 import { TbFileInvoice } from "react-icons/tb"
-import { MdEventRepeat } from "react-icons/md"
 import { PiBuildingApartment } from "react-icons/pi"
 import { LiaFileContractSolid } from "react-icons/lia"
 import { route } from "ziggy-js"
@@ -31,7 +30,6 @@ export default function Sidebar() {
     {
       title: "Finance Management",
       children: [
-        { name: "Subscriptions", href: "/admin/subscriptions", icon: MdEventRepeat },
         { name: "Invoices", href: "/admin/invoices", icon: TbFileInvoice },
         { name: "Payments", href: "/admin/payments", icon: BiDollar }
       ]

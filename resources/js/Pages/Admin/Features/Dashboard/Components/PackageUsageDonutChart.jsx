@@ -19,7 +19,7 @@ const chartData = [
   { name: "Enterprise", value: 7, color: "rgb(var(--chart-4))" },
 ];
 
-const totalSubscriptions = chartData.reduce(
+const totalPackages = chartData.reduce(
   (sum, item) => sum + item.value,
   0
 );
@@ -28,7 +28,7 @@ export default function PackageUsageDonutChart() {
   return (
     <ChartCard
       title="Package Distribution"
-      description="Most popular subscription packages"
+      description="Package distribution across contracted schools"
     >
       <PieChart margin={{ top: 5, right: 5, bottom: 5, left: 5 }}>
         <Pie
@@ -70,7 +70,7 @@ export default function PackageUsageDonutChart() {
           fontSize={24}
           fontWeight={700}
         >
-          {totalSubscriptions}
+          {totalPackages}
         </text>
 
         <text
@@ -82,7 +82,7 @@ export default function PackageUsageDonutChart() {
           opacity={0.55}
           fontSize={11}
         >
-          Subscriptions
+          Packages
         </text>
       </PieChart>
     </ChartCard>

@@ -33,7 +33,7 @@ export default function Badge({
   return (
     <span
       className={cn(`inline-flex items-center justify-center
-        font-medium whitespace-nowrap`,
+        font-medium whitespace-nowrap capitalize`,
         variants[variant] ?? variants.secondary,
         sizes[size] ?? sizes.md,
         roundedStyles[rounded] ?? roundedStyles.md,

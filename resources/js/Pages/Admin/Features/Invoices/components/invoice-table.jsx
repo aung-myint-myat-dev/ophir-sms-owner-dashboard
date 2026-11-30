@@ -18,7 +18,7 @@ export default function InvoiceTable({
       <TableHeader>
         <TableRowHeader>
           <TableHead>Invoice Number</TableHead>
-          <TableHead>Company Name</TableHead>
+          <TableHead>School Name</TableHead>
           <TableHead className="text-right">Total Amount</TableHead>
           <TableHead className="text-center">Issued At</TableHead>
           <TableHead className="text-center">Due At</TableHead>
@@ -36,7 +36,7 @@ export default function InvoiceTable({
               </TableCell>
 
               <TableCell className="font-medium">
-                {invoice.companyName}
+                {invoice.schoolName}
               </TableCell>
 
               <TableCell className="font-medium text-right">
@@ -52,7 +52,7 @@ export default function InvoiceTable({
               </TableCell>
 
               <TableCell className="font-medium text-center capitalize">
-                <Badge size="sm" variant="success" rounded="full">{invoice.status}</Badge>
+                <Badge size="sm" variant={invoice.status === "paid" ? "success" : invoice.status === "partially_paid" ? "info" : invoice.status === "overdue" ? "danger" : invoice.status === "unpaid" || invoice.status === "pending" ? "warning" : "secondary"} rounded="full">{invoice.status.replaceAll("_", " ")}</Badge>
               </TableCell>
 
               <TableCell>
@@ -66,6 +66,8 @@ export default function InvoiceTable({
                   <TableActionButton
                     icon={BiTrash}
                     onClick={() => onDelete(invoice)}
+                    disabled={invoice.paymentSummary?.payment_count > 0}
+                    title={invoice.paymentSummary?.payment_count > 0 ? "Invoices with payments cannot be deleted" : "Delete invoice"}
                     className="hover:bg-red-500/10 hover:text-red-500"
                   />
 

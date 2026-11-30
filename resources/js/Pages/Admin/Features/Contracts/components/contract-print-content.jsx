@@ -200,7 +200,7 @@ function ContractNotes({ note, compact }) {
 
 function SignatureBlock({ title, compact }) {
   return (
-    <div className="contract-signature-block min-w-0 border border-gray-300 px-3 py-2">
+    <div className="contract-signature-block min-w-0 border border-gray-300 rounded-xl p-4">
       <h3 className="min-h-7 text-[9px] font-bold uppercase leading-tight tracking-wide text-gray-700">
         {title}
       </h3>
@@ -213,21 +213,21 @@ function SignatureBlock({ title, compact }) {
       <p className="mt-1 text-[8px] text-gray-500">Signature</p>
 
       <div
-        className={`contract-signature-field border-b border-gray-400 ${compact ? "mt-3" : "mt-4"
+        className={`contract-signature-field border-b border-gray-400 ${compact ? "mt-4" : "mt-6"
           }`}
       />
 
       <p className="mt-1 text-[8px] text-gray-500">Name</p>
 
       <div
-        className={`contract-signature-field border-b border-gray-400 ${compact ? "mt-2" : "mt-3"
+        className={`contract-signature-field border-b border-gray-400 ${compact ? "mt-4" : "mt-6"
           }`}
       />
 
       <p className="mt-1 text-[8px] text-gray-500">Position</p>
 
       <div
-        className={`contract-signature-field border-b border-gray-400 ${compact ? "mt-2" : "mt-3"
+        className={`contract-signature-field border-b border-gray-400 ${compact ? "mt-4" : "mt-6"
           }`}
       />
 
@@ -251,7 +251,7 @@ function ContractSignatures({ compact }) {
 
 function ContractFooter({ contractId }) {
   return (
-    <footer className="mt-3 border-t border-gray-200 pt-2 text-center text-[8px] text-gray-400">
+    <footer className="mt-6 border-t border-gray-200 pt-2 text-center text-[8px] text-gray-400">
       OPHIR BUSINESS MANAGEMENT · Contract #{contractId}
     </footer>
   );

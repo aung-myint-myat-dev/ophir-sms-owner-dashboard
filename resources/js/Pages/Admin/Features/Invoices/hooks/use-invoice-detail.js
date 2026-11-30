@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import { findInvoiceById } from "../api/invoice-api";
 import { toast } from "react-toastify";
-import { router } from "@inertiajs/react";
-import { route } from "ziggy-js";
 
 export default function useInvoiceDetail(id) {
   const [invoice, setInvoice] = useState(null)
@@ -27,10 +25,6 @@ export default function useInvoiceDetail(id) {
     }
   }
 
-  const handleEditInvoice = (id) => {
-    router.get(route("admin.invoices.invoice.edit", id))
-  }
-
   useEffect(() => {
     fetchInvoice();
   }, [id])
@@ -38,6 +32,6 @@ export default function useInvoiceDetail(id) {
   return {
     invoice,
     loading,
-    handleEditInvoice,
+    refetch: fetchInvoice,
   }
 }

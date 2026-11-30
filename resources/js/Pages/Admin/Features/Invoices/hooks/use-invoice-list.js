@@ -36,12 +36,16 @@ export default function useInvoiceList() {
     if (!invoice) return;
 
     deleteConfirmation.requestConfirmation({
-      title: `Are you sure you want to delete ${invoice?.companyName}?`,
+      title: `Are you sure you want to delete ${invoice?.schoolName}?`,
       description: "This action cannot be undone.",
       onConfirm: async () => {
-        await deleteInvoice(invoice.id);
-        toast.success("Plan deleted successfully.");
-        await fetchInvoices(search);
+        try {
+          await deleteInvoice(invoice.id);
+          toast.success("Invoice deleted successfully.");
+          await fetchInvoices(search);
+        } catch (error) {
+          toast.error(error.message ?? "Failed to delete invoice.");
+        }
       },
     });
   };

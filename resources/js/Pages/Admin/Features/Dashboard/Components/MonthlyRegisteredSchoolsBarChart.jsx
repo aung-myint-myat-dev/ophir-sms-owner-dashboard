@@ -24,12 +24,12 @@ const chartData = [
   { id: 12, label: "Dec", value: 12 },
 ];
 
-export default function MonthlyRegisteredCompaniesBarChart() {
+export default function MonthlyRegisteredSchoolsBarChart() {
   const total = chartData.reduce((sum, item) => sum + item.value, 0);
 
   return (
-    <ChartCard title="Monthly Registered Companies" description="Company registration overview" stats={[
-      { label: "Total Companies", value: total }
+    <ChartCard title="Monthly Registered Schools" description="School registration overview" stats={[
+      { label: "Total Schools", value: total }
     ]}>
       <BarChart
         data={chartData}

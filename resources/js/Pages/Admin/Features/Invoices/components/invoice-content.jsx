@@ -46,17 +46,19 @@ export default function InvoiceContent({
         </div>
       </div>
 
-      {/* COMPANY INFORMATION */}
+      {/* SCHOOL INFORMATION */}
       <div className="grid grid-cols-2 gap-6 py-6">
         <div>
           <p className="mb-2 text-xs font-bold uppercase tracking-wider text-gray-500">
             Billed To
           </p>
           <h3 className="text-base font-bold">
-            {invoice.companyName}
+            {invoice.school?.name ?? "—"}
           </h3>
           <p className="mt-1 text-xs text-gray-500">
-            Company ID: {invoice.company_id}
+            {invoice.school?.address ?? "—"}
+            {invoice.school?.contact_person ? ` · ${invoice.school.contact_person}` : ""}
+            {invoice.school?.phone_number ? ` · ${invoice.school.phone_number}` : ""}
           </p>
         </div>
 
@@ -110,7 +112,7 @@ export default function InvoiceContent({
                     {item.description}
                   </p>
                   <p className="mt-1 text-[10px] text-gray-500">
-                    Subscription ID: {item.subscription_id ?? "-"}
+                    {invoice.billing_month ? `Billing month: ${invoice.billing_month}` : ""}
                   </p>
                 </td>
                 <td className="px-2 py-3 text-center">
@@ -123,7 +125,7 @@ export default function InvoiceContent({
                   {formatCurrency(item.discount_amount)}
                 </td>
                 <td className="px-2 py-3 text-right font-semibold whitespace-nowrap">
-                  {formatCurrency(item.total_price)}
+                  {formatCurrency(item.total_price ?? (Number(item.quantity ?? 1) * Number(item.unit_price ?? 0) - Number(item.discount_amount ?? 0)))}
                 </td>
               </tr>
             ))
@@ -167,6 +169,21 @@ export default function InvoiceContent({
               {formatCurrency(invoice.total_amount)}
             </span>
           </div>
+        </div>
+      </div>
+
+      <div className="mt-5 border-t border-gray-300 pt-4 text-xs">
+        <div className="flex justify-between py-1">
+          <span>Total completed payments</span>
+          <span className="font-semibold">{formatCurrency(invoice.paymentSummary?.total_paid ?? 0)} MMK</span>
+        </div>
+        <div className="flex justify-between py-1">
+          <span>Outstanding balance</span>
+          <span className="font-semibold">{formatCurrency(invoice.paymentSummary?.outstanding_balance ?? invoice.total_amount)} MMK</span>
+        </div>
+        <div className="flex justify-between border-t border-gray-300 pt-2 font-bold uppercase">
+          <span>Payment status</span>
+          <span>{invoice.status === "partially_paid" ? "Partially paid" : invoice.status}</span>
         </div>
       </div>
 

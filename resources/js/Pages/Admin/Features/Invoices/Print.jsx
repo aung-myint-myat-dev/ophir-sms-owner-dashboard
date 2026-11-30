@@ -124,7 +124,7 @@ export default function Print({ id }) {
           </h2>
 
           <p className="text-xs text-gray-500">
-            {invoice.invoice_number} · {invoice.companyName}
+            {invoice.invoice_number} · {invoice.school?.name ?? "School"}
           </p>
         </div>
 

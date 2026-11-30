@@ -72,10 +72,6 @@ Route::prefix('admin')->group(function () {
         return Inertia::render('Admin/Features/Plans/Index');
     })->name('admin.plans');
 
-    Route::get('subscriptions', function () {
-        return Inertia::render('Admin/Features/Subscriptions/Index');
-    })->name('admin.subscriptions');
-
     Route::get('invoices', function () {
         return Inertia::render('Admin/Features/Invoices/Index');
     })->name('admin.invoices');
@@ -92,6 +88,12 @@ Route::prefix('admin')->group(function () {
         ]);
     })->name('admin.invoices.invoice.edit');
 
+    Route::get('invoices/{id}/statement', function (string $id) {
+        return Inertia::render('Admin/Features/Invoices/Statement', [
+            'id' => $id,
+        ]);
+    })->name('admin.invoices.statement.print');
+
     Route::get('invoices/{id}/print', function (string $id) {
         return Inertia::render('Admin/Features/Invoices/Print', [
             'id' => $id,
@@ -101,6 +103,18 @@ Route::prefix('admin')->group(function () {
     Route::get('payments', function () {
         return Inertia::render('Admin/Features/Payments/Index');
     })->name('admin.payments');
+
+    Route::get('payments/invoices/{invoiceId}/create', function (string $invoiceId) {
+        return Inertia::render('Admin/Features/Payments/Create', ['invoiceId' => $invoiceId]);
+    })->name('admin.payments.create');
+
+    Route::get('payments/{id}/print', function (string $id) {
+        return Inertia::render('Admin/Features/Payments/Print', ['id' => $id]);
+    })->name('admin.payments.print');
+
+    Route::get('payments/{id}', function (string $id) {
+        return Inertia::render('Admin/Features/Payments/View', ['id' => $id]);
+    })->name('admin.payments.view');
 
     Route::get('profile', function () {
         return Inertia::render('Admin/Features/Profile/Index');

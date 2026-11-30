@@ -21,7 +21,7 @@ export default function DataTable({
   });
 
   const table = useTable({
-    key: "companies-data-table",
+    key: "admin-data-table",
     debugTable: true,
     features,
     columns,

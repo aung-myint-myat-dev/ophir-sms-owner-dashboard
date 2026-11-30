@@ -36,7 +36,7 @@ export default function useList() {
       description: "This action cannot be undone.",
       onConfirm: async () => {
         await destroy(data.id);
-        toast.success("Company deleted successfully.");
+        toast.success("School deleted successfully.");
         await fetchData(search);
       },
     });

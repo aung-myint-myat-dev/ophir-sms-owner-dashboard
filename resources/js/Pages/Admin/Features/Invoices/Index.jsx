@@ -1,13 +1,11 @@
-import { BiCreditCard, BiPlus, BiSearch } from "react-icons/bi";
+import { BiCreditCard, BiSearch } from "react-icons/bi";
 import PageHeader from "../../Components/App/PageHeader";
-import Button from "../../Components/Ui/Button";
 import AdminLayout from "../../Layouts/AdminLayout";
 import { useEffect } from "react";
 import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
 import Input from "../../Components/Ui/Input";
 import InvoiceTable from "./components/invoice-table";
 import useInvoiceList from "./hooks/use-invoice-list";
-import View from "./View";
 import Select, { SelectOption } from "../../Components/Ui/Select";
 
 export default function Index() {
@@ -15,7 +13,6 @@ export default function Index() {
 
   const {
     invoices,
-    selectedInvoiceId,
     loading,
     filteredStatus,
     search,
@@ -51,7 +48,7 @@ export default function Index() {
           {/* Filter search input */}
           <div className="flex items-center gap-3 w-full max-w-md">
             <div className="w-full max-w-sm">
-              <Input leftIcon={BiSearch} value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search invoice by company name..." />
+            <Input leftIcon={BiSearch} value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search invoices by school..." />
             </div>
 
             <div>
@@ -59,15 +56,14 @@ export default function Index() {
                 setFilteredStatus(e.target.value)
               }} value={filteredStatus}>
                 <SelectOption value="all">All</SelectOption>
-                <SelectOption value="pending">Pending</SelectOption>
                 <SelectOption value="paid">Paid</SelectOption>
                 <SelectOption value="unpaid">Unpaid</SelectOption>
+                <SelectOption value="partially_paid">Partially Paid</SelectOption>
+                <SelectOption value="overdue">Overdue</SelectOption>
               </Select>
             </div>
           </div>
 
-          {/* Create form trigger */}
-          <Button icon={BiPlus}>New Invoice</Button>
         </div>
 
         {/* DATA TABLE */}

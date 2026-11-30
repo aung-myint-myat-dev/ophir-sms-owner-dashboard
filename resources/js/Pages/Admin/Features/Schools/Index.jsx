@@ -53,7 +53,7 @@ export default function Index() {
         <div className="flex items-center justify-between gap-4 mb-4">
           {/* Filter search input */}
           <div className="w-full max-w-sm">
-            <Input leftIcon={BiSearch} value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search company by name..." />
+            <Input leftIcon={BiSearch} value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search schools by name..." />
           </div>
 
           {/* Create form trigger */}
