@@ -36,7 +36,6 @@ export default function InvoicePrint({ invoice }) {
             <thead>
               <tr>
                 <th>Item</th>
-                <th>Qty</th>
                 <th>Price</th>
                 <th>Total</th>
               </tr>
@@ -46,7 +45,6 @@ export default function InvoicePrint({ invoice }) {
               {invoice.items.map((item) => (
                 <tr key={item.id}>
                   <td>{item.name}</td>
-                  <td>{item.quantity}</td>
                   <td>{item.price}</td>
                   <td>{item.quantity * item.price}</td>
                 </tr>

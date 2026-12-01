@@ -112,6 +112,66 @@ export async function createInvoice(data) {
   return id;
 }
 
+/** Create a cancellation invoice and cancel its contract as one operation. */
+export async function cancelContractAndCreateInvoice(contractId) {
+  await delay();
+  const contract = contracts.find((item) => Number(item.id) === Number(contractId));
+  if (!contract) throw new Error("Contract not found.");
+  if (contract.status !== "active") throw new Error("Only active contracts can be cancelled.");
+  const existing = invoices.find((invoice) => Number(invoice.cancellation_contract_id) === Number(contract.id));
+  if (existing) throw new Error("A cancellation invoice already exists for this contract.");
+  const amount = Number(contract.cancellation_fee);
+  if (!Number.isFinite(amount) || amount < 0) throw new Error("The contract cancellation fee is invalid.");
+  const school = schoolFor({ school_id: contract.school_id });
+  if (!school) throw new Error("The contract school could not be found.");
+
+  const id = nextInvoiceId();
+  const today = new Date();
+  const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  const invoice = {
+    id,
+    school_id: Number(contract.school_id),
+    contract_id: Number(contract.id),
+    cancellation_contract_id: Number(contract.id),
+    contract_start_date: contract.start_date,
+    contract_end_date: contract.end_date,
+    invoice_number: `INV-${date.slice(0, 4)}-${String(id).padStart(4, "0")}`,
+    issued_at: date,
+    due_at: date,
+    subtotal: amount,
+    discount_amount: 0,
+    tax_amount: 0,
+    total_amount: amount,
+    status: "unpaid",
+    invoice_type: "contract_cancellation",
+  };
+  const item = {
+    id: invoiceItems.reduce((max, row) => Math.max(max, Number(row.id) || 0), 0) + 1,
+    invoice_id: id,
+    description: "Contract Cancellation Fee",
+    quantity: 1,
+    unit_price: amount,
+    discount_amount: 0,
+    amount,
+    total_price: amount,
+  };
+
+  // Validate before changing either record and roll back together on failure.
+  invoices.push(invoice);
+  try {
+    invoiceItems.push(item);
+    contract.status = "cancelled";
+    syncInvoicePaymentStatus(id);
+  } catch (error) {
+    invoices.splice(invoices.indexOf(invoice), 1);
+    const itemIndex = invoiceItems.indexOf(item);
+    if (itemIndex !== -1) invoiceItems.splice(itemIndex, 1);
+    contract.status = "active";
+    throw error;
+  }
+  return id;
+}
+
 export async function updateInvoice(id, data) {
   await delay();
   const invoice = invoices.find((item) => Number(item.id) === Number(id));

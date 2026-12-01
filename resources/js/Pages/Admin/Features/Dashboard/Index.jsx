@@ -1,114 +1,90 @@
-import { useEffect } from "react";
-import Card from "../../Components/Ui/Card";
+import { useEffect, useMemo, useState } from "react";
+import { BiBuilding, BiMoney, BiPackage } from "react-icons/bi";
+import { LiaFileContractSolid } from "react-icons/lia";
 import AdminLayout from "../../Layouts/AdminLayout";
-import FinanceLineChart from "./Components/FinanceLineChart";
+import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
+import { schools } from "../../Database/schools";
+import { contracts } from "../../Database/contracts";
+import { packages } from "../../Database/packages";
+import { payments } from "../../Database/payments";
+import { hasSchoolSoftwareAccess } from "../Contracts/libs/utils";
+import { CONTRACT_RENEWAL_NOTICE_DAYS } from "../Contracts/libs/constants";
 import MonthlyRegisteredSchoolsBarChart from "./Components/MonthlyRegisteredSchoolsBarChart";
 import PackageUsageDonutChart from "./Components/PackageUsageDonutChart";
 import Stat from "./Components/Stat";
-import { BiBuilding, BiCalendarX, BiCreditCard, BiPackage, BiPlusCircle, BiSolidBox } from "react-icons/bi";
-import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
-import { schools } from "../../Database/schools";
-import { hasSchoolSoftwareAccess } from "../Contracts/libs/utils";
 
+const today = () => {
+  const date = new Date();
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+};
 
 export default function Index() {
-  const { setBreadcrumbs } = useBreadcurmbs()
+  const { setBreadcrumbs } = useBreadcurmbs();
+  const activeSchools = useMemo(
+    () => schools.filter((school) => hasSchoolSoftwareAccess(school.id)).length,
+    [],
+  );
+  const activeContracts = contracts.filter((contract) => contract.status === "active");
+  const daysUntil = (date) => Math.floor((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${today()}T00:00:00Z`)) / 86400000);
+  const expiringContracts = activeContracts.filter((contract) => {
+    const days = daysUntil(contract.end_date);
+    return days >= 0 && days <= CONTRACT_RENEWAL_NOTICE_DAYS;
+  }).length;
+  const totalIncome = payments
+    .filter((payment) => payment.status === "completed")
+    .reduce((sum, payment) => sum + Number(payment.amount || 0), 0);
 
   const stats = [
-    { label: "Total Schools", value: schools.length, href: "/admin/schools", icon: BiBuilding },
-    { label: "Total Modules", value: 10, href: "/admin/modules", icon: BiSolidBox },
-    { label: "Total Packages", value: 10, href: "/admin/packages", icon: BiPackage },
-    { label: "Total Plans", value: 10, href: "/admin/plans", icon: BiCreditCard },
-  ]
-
-  const contractAccess = [
-    { label: "Access Enabled", value: schools.filter((school) => hasSchoolSoftwareAccess(school.id)).length },
-    { label: "Access Disabled", value: schools.filter((school) => !hasSchoolSoftwareAccess(school.id)).length },
-  ]
+    {
+      label: "Total Schools",
+      value: schools.length,
+      href: "/admin/schools",
+      icon: BiBuilding,
+      subValues: [
+        { label: "Active", value: activeSchools, color: "green" },
+        { label: "Inactive", value: schools.length - activeSchools, color: "gray" },
+      ],
+    },
+    {
+      label: "Total Contracts",
+      value: contracts.length,
+      href: "/admin/contracts",
+      icon: LiaFileContractSolid,
+      subValues: [
+        { label: "Active", value: activeContracts.length, color: "green" },
+        { label: "Deadline", value: expiringContracts, color: "orange" },
+        { label: "Expired", value: contracts.filter((contract) => contract.status === "expired").length, color: "gray" },
+        { label: "Cancelled", value: contracts.filter((contract) => contract.status === "cancelled").length, color: "red" },
+      ],
+    },
+    { label: "Total Packages", value: packages.length, href: "/admin/packages", icon: BiPackage },
+    { label: "Total Income", value: totalIncome, href: "/admin/payments", icon: BiMoney, suffix: "MMK", currency: true },
+  ];
 
   useEffect(() => {
-    setBreadcrumbs([
-      { label: "Dashboard" },
-    ])
+    setBreadcrumbs([{ label: "Dashboard" }]);
+    return () => setBreadcrumbs([]);
+  }, [setBreadcrumbs]);
 
-    return () => setBreadcrumbs([])
-  }, [setBreadcrumbs])
 
   return (
-    <>
-      <div className="grid grid-cols-12 gap-4">
-        {stats.map((stat, index) => (
-          <div key={index} className="col-span-3">
-            <Stat stat={stat} />
-          </div>
-        ))}
-      </div>
+    <div className="space-y-5 sm:space-y-4">
+      <section aria-label="Dashboard overview" className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {stats.map((stat) => <Stat key={stat.label} stat={stat} />)}
+      </section>
 
-      <div className="grid grid-cols-12 gap-4 items-stretch mt-4">
-        <div className="col-span-9">
+      <section aria-label="Registration and package charts" className="grid grid-cols-1 items-stretch gap-4 xl:grid-cols-8">
+        <div className="min-w-0 xl:col-span-5">
           <MonthlyRegisteredSchoolsBarChart />
         </div>
-
-        <div className="col-span-3 h-full min-h-0">
-          <Card
-            title="Contract Access"
-            description="School software access based on active contract dates"
-            className="h-full flex flex-col"
-          >
-            <ul className="mt-3 flex flex-1 flex-col">
-              {contractAccess.map((sub, index) => (
-                <li
-                  key={sub.label}
-                  className={`flex flex-1 items-center justify-between px-2 py-3 ${index !== contractAccess.length - 1
-                    ? "border-b border-border/60"
-                    : ""
-                    }`}
-                >
-                  <div className="space-y-1">
-                    <h2 className="text-xs font-medium text-muted-foreground">
-                      {sub.label}
-                    </h2>
-
-                    <p
-                      className={`text-2xl font-bold tracking-tight tabular-nums ${sub.label === "Access Disabled"
-                        ? "text-rose-500"
-                        : "text-primary"
-                        }`}
-                    >
-                      {sub.value}
-                    </p>
-                  </div>
-
-                  <div
-                    className={`flex size-[38px] items-center justify-center rounded-lg ${sub.label === "Access Disabled"
-                      ? "bg-rose-500/10 text-rose-500"
-                      : "bg-primary/10 text-primary"
-                      }`}
-                  >
-                    {sub.label === "Access Disabled" ? (
-                      <BiCalendarX size={19} />
-                    ) : (
-                      <BiPlusCircle size={19} />
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </Card>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-12 gap-4 items-stretch mt-4">
-        <div className="col-span-4">
+        <div className="min-w-0 xl:col-span-3">
           <PackageUsageDonutChart />
         </div>
+      </section>
 
-        <div className="col-span-8">
-          <FinanceLineChart />
-        </div>
-      </div>
-    </>
-  )
+      <p className="text-sm text-center text-muted-foreground pt-4">Develop by Ophir IT Solution</p>
+    </div>
+  );
 }
 
-Index.layout = (page) => <AdminLayout>{page}</AdminLayout>
+Index.layout = (page) => <AdminLayout>{page}</AdminLayout>;

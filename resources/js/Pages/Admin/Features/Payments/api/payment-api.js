@@ -27,7 +27,7 @@ export function getInvoicePaymentSummary(invoiceId) {
   const pendingAmount = records.filter((item) => item.status === "pending").reduce((sum, item) => sum + Number(item.amount), 0);
   const invoiceTotal = Number(invoice.total_amount ?? 0);
   const outstandingBalance = Math.max(invoiceTotal - totalPaid, 0);
-  const status = totalPaid >= invoiceTotal && invoiceTotal > 0
+  const status = invoiceTotal >= 0 && totalPaid >= invoiceTotal
     ? "paid"
     : totalPaid > 0
       ? "partially_paid"

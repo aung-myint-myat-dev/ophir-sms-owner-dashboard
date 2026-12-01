@@ -33,7 +33,7 @@ export default function ChartCard({
         )}
       </div>
 
-      <div className="h-[230px] w-full">
+      <div className="h-[300px] w-full sm:h-[330px]">
         <ResponsiveContainer width="100%" height="100%">
           {children}
         </ResponsiveContainer>

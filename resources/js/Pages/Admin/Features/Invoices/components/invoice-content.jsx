@@ -26,10 +26,10 @@ export default function InvoiceContent({
             OPHIR
           </h1>
           <p className="text-xs font-semibold tracking-widest text-gray-500">
-            BUSINESS MANAGEMENT
+            SCHOOL MANAGEMENT
           </p>
           <p className="mt-2 text-xs text-gray-500">
-            Business Management Solutions
+            Digital Management Solutions
           </p>
         </div>
 
@@ -49,7 +49,7 @@ export default function InvoiceContent({
       {/* SCHOOL INFORMATION */}
       <div className="grid grid-cols-2 gap-6 py-6">
         <div>
-          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-gray-500">
+          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-gray-500">
             Billed To
           </p>
           <h3 className="text-base font-bold">
@@ -63,7 +63,7 @@ export default function InvoiceContent({
         </div>
 
         <div className="text-right">
-          <p className="mb-2 text-xs font-bold uppercase tracking-wider text-gray-500">
+          <p className="mb-3 text-xs font-bold uppercase tracking-wider text-gray-500">
             Invoice Details
           </p>
           <p className="text-xs">
@@ -81,23 +81,26 @@ export default function InvoiceContent({
         </div>
       </div>
 
+      {invoice.contract_id && <div className="mb-5 rounded border border-gray-300 px-3 py-2 text-xs">
+        <p className="font-bold uppercase tracking-wider text-gray-500">Contract Reference</p>
+        <p className="mt-1 font-semibold">Contract #{invoice.contract_id}</p>
+        {(invoice.contract_start_date || invoice.contract_end_date) && <p className="mt-1 text-gray-500">Term: {invoice.contract_start_date ?? "—"} – {invoice.contract_end_date ?? "—"}</p>}
+      </div>}
+
       {/* ITEMS TABLE */}
       <table className="w-full border-collapse text-left text-xs">
         <colgroup>
           <col style={{ width: "7%" }} />
-          <col style={{ width: "35%" }} />
-          <col style={{ width: "8%" }} />
-          <col style={{ width: "17%" }} />
-          <col style={{ width: "15%" }} />
-          <col style={{ width: "18%" }} />
+          <col style={{ width: "43%" }} />
+          <col style={{ width: "25%" }} />
+          <col style={{ width: "25%" }} />
         </colgroup>
+
         <thead>
           <tr className="border-y-2 border-gray-800 bg-gray-100">
             <th className="px-2 py-3 text-center">No.</th>
-            <th className="px-2 py-3">Description</th>
-            <th className="px-2 py-3 text-center">Qty</th>
+            <th className="px-2 py-3 text-left">Description</th>
             <th className="px-2 py-3 text-right">Unit Price</th>
-            <th className="px-2 py-3 text-right">Discount</th>
             <th className="px-2 py-3 text-right">Amount</th>
           </tr>
         </thead>
@@ -115,15 +118,10 @@ export default function InvoiceContent({
                     {invoice.billing_month ? `Billing month: ${invoice.billing_month}` : ""}
                   </p>
                 </td>
-                <td className="px-2 py-3 text-center">
-                  {item.quantity}
-                </td>
                 <td className="px-2 py-3 text-right whitespace-nowrap">
                   {formatCurrency(item.unit_price)}
                 </td>
-                <td className="px-2 py-3 text-right whitespace-nowrap">
-                  {formatCurrency(item.discount_amount)}
-                </td>
+
                 <td className="px-2 py-3 text-right font-semibold whitespace-nowrap">
                   {formatCurrency(item.total_price ?? (Number(item.quantity ?? 1) * Number(item.unit_price ?? 0) - Number(item.discount_amount ?? 0)))}
                 </td>
@@ -172,23 +170,15 @@ export default function InvoiceContent({
         </div>
       </div>
 
-      <div className="mt-5 border-t border-gray-300 pt-4 text-xs">
+      <div className="mt-5 border-t border-gray-300 pt-4  space-y-4 text-xs">
         <div className="flex justify-between py-1">
           <span>Total completed payments</span>
           <span className="font-semibold">{formatCurrency(invoice.paymentSummary?.total_paid ?? 0)} MMK</span>
         </div>
-        <div className="flex justify-between py-1">
-          <span>Outstanding balance</span>
-          <span className="font-semibold">{formatCurrency(invoice.paymentSummary?.outstanding_balance ?? invoice.total_amount)} MMK</span>
-        </div>
-        <div className="flex justify-between border-t border-gray-300 pt-2 font-bold uppercase">
-          <span>Payment status</span>
-          <span>{invoice.status === "partially_paid" ? "Partially paid" : invoice.status}</span>
-        </div>
       </div>
 
       {/* FOOTER */}
-      <div className="mt-12 border-t border-gray-200 pt-4 text-center">
+      <div className="mt-4 border-t border-gray-200 pt-4 text-center">
         <p className="text-xs font-semibold text-gray-700">
           Thank you for your business!
         </p>
@@ -196,7 +186,7 @@ export default function InvoiceContent({
           This is a computer-generated invoice.
         </p>
         <p className="mt-2 text-xs font-bold tracking-wider text-gray-700">
-          OPHIR BUSINESS MANAGEMENT
+          OPHIR SCHOOL MANAGEMENT
         </p>
       </div>
     </div>

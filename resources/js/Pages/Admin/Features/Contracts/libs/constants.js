@@ -15,6 +15,15 @@ export const EMPTY_CONTRACT_FORM_ERROR = Object.fromEntries(
   Object.keys(EMPTY_CONTRACT_FORM).map((key) => [key, ""])
 );
 
+export const CONTRACT_FORM_NUMERIC_FIELDS = [
+  "package_id",
+  "school_id",
+  "number_of_student",
+  "price_per_student",
+  "installation_and_trainning_fee",
+  "cancellation_fee",
+];
+
 export const CONTRACT_INFORMATION_FIELDS = [
   { key: "package_id", label: "Package" },
   { key: "school_id", label: "School" },

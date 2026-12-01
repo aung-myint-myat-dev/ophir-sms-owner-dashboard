@@ -3,19 +3,11 @@ import { toast } from "react-toastify";
 
 import { show, store, update } from "../api/api";
 import {
+  CONTRACT_FORM_NUMERIC_FIELDS,
   EMPTY_CONTRACT_FORM,
   EMPTY_CONTRACT_FORM_ERROR,
 } from "../libs/constants";
 import { validateForm } from "../libs/validation";
-
-const NUMERIC_FIELDS = [
-  "package_id",
-  "school_id",
-  "number_of_student",
-  "price_per_student",
-  "installation_and_trainning_fee",
-  "cancellation_fee",
-];
 
 const isEditMode = (id) => id !== undefined && id !== null;
 
@@ -31,7 +23,7 @@ const formatSubmitData = (form) =>
   Object.fromEntries(
     Object.entries(form).map(([key, value]) => [
       key,
-      NUMERIC_FIELDS.includes(key) ? Number(value) : value,
+      CONTRACT_FORM_NUMERIC_FIELDS.includes(key) ? Number(value) : value,
     ])
   );
 

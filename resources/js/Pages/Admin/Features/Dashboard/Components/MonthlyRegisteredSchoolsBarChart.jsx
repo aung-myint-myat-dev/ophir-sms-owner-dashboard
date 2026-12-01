@@ -28,7 +28,7 @@ export default function MonthlyRegisteredSchoolsBarChart() {
   const total = chartData.reduce((sum, item) => sum + item.value, 0);
 
   return (
-    <ChartCard title="Monthly Registered Schools" description="School registration overview" stats={[
+    <ChartCard title="Monthly Register Schools" description="School registration overview" stats={[
       { label: "Total Schools", value: total }
     ]}>
       <BarChart

@@ -10,7 +10,7 @@ export default function DataTable({ payments, loading, onView, onPrint }) {
   return (
     <Table>
       <TableHeader><TableRowHeader>
-        <TableHead>Payment Number</TableHead><TableHead>Invoice</TableHead><TableHead>School</TableHead>
+        <TableHead fixed>Payment Number</TableHead><TableHead>Invoice</TableHead><TableHead>School</TableHead>
         <TableHead>Payment Date</TableHead><TableHead>Method</TableHead><TableHead>Type</TableHead>
         <TableHead className="text-right">Amount</TableHead><TableHead className="text-center">Status</TableHead><TableHead className="text-center">Actions</TableHead>
       </TableRowHeader></TableHeader>

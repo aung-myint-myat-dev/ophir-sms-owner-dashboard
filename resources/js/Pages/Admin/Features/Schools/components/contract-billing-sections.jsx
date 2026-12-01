@@ -10,23 +10,57 @@ import { formatCurrency, formatDate } from "../../../lib/utils";
 import { billingHistories } from "../../../Database/billing_histories";
 import { contracts } from "../../../Database/contracts";
 import { packageName } from "../../Contracts/libs/utils";
-import Field from "../../../Components/Ui/Field";
 import { LuEye } from "react-icons/lu";
 import { BiPrinter } from "react-icons/bi";
 import InvoiceFormModal from "../../Invoices/components/invoice-form-modal";
+import Modal from "../../../Components/Ui/Modal";
+import { toast } from "react-toastify";
+import { cancelContractAndCreateInvoice } from "../../Invoices/api/invoice-api";
+import { GrDocumentMissing } from "react-icons/gr";
 
 const latestBySignedDate = (items) => [...items].sort((a, b) =>
   String(b.signed_date ?? b.start_date).localeCompare(String(a.signed_date ?? a.start_date)) || Number(b.id) - Number(a.id)
 )[0];
 
 function ContractSection({ schoolId, schoolName }) {
+  const [contractToCancel, setContractToCancel] = useState(null);
+  const [cancelling, setCancelling] = useState(false);
   const schoolContracts = useMemo(() => contracts
     .filter((item) => Number(item.school_id) === Number(schoolId))
     .sort((a, b) => String(b.signed_date ?? b.start_date).localeCompare(String(a.signed_date ?? a.start_date))), [schoolId]);
   const latestId = latestBySignedDate(schoolContracts)?.id;
 
+  const confirmCancellation = async () => {
+    if (!contractToCancel || cancelling) return;
+    setCancelling(true);
+    try {
+      const invoiceId = await cancelContractAndCreateInvoice(contractToCancel.id);
+      toast.success("Contract cancelled and invoice generated.");
+      setContractToCancel(null);
+      router.visit(route("admin.invoices.view", invoiceId));
+    } catch (error) {
+      toast.error(error.message ?? "Failed to cancel contract.");
+    } finally {
+      setCancelling(false);
+    }
+  };
+
   return (
     <div>
+      <Modal
+        open={Boolean(contractToCancel)}
+        onClose={() => !cancelling && setContractToCancel(null)}
+        title="Cancel Contract"
+        description="Confirm cancellation to generate an invoice for the fee configured on this contract."
+        footer={<><Button type="button" variant="outline" onClick={() => setContractToCancel(null)} disabled={cancelling}>Keep Contract</Button><Button type="button" variant="destructive" onClick={confirmCancellation} disabled={cancelling}>{cancelling ? "Cancelling…" : "Confirm Cancellation"}</Button></>}
+      >
+        {contractToCancel && <dl className="grid gap-4 sm:grid-cols-2">
+          <Info label="Contract Number" value={`#${contractToCancel.id}`} />
+          <Info label="Cancellation Fee" value={`${formatCurrency(contractToCancel.cancellation_fee)} MMK`} />
+          <Info label="Contract Start Date" value={formatDate(contractToCancel.start_date)} />
+          <Info label="Contract End Date" value={formatDate(contractToCancel.end_date)} />
+        </dl>}
+      </Modal>
       <div className="ps-2">
         <h2 className="text-lg font-semibold text-primary">Contracts</h2>
         <p className="text-sm text-muted-foreground">{`Contracts and billing terms for ${schoolName}.`}</p>
@@ -50,6 +84,7 @@ function ContractSection({ schoolId, schoolName }) {
                   <TableActionButtonGroup>
                     <TableActionButton icon={LuEye} onClick={() => router.visit(`/admin/contracts/${contract.id}`)} />
                     <TableActionButton icon={BiPrinter} onClick={() => router.visit(route("admin.contracts.print", contract.id))} />
+                    {contract.status === "active" && <TableActionButton className="text-red-500" icon={GrDocumentMissing} onClick={() => setContractToCancel(contract)} />}
                   </TableActionButtonGroup>
                 </TableCell>
               </TableRow>
@@ -59,6 +94,10 @@ function ContractSection({ schoolId, schoolName }) {
       </div>
     </div>
   );
+}
+
+function Info({ label, value }) {
+  return <div className="space-y-1"><dt className="text-xs font-medium text-muted-foreground">{label}</dt><dd className="rounded-lg border bg-muted/30 px-3 py-2 text-sm font-medium">{value || "—"}</dd></div>;
 }
 
 function BillingSection({ schoolId }) {
@@ -104,6 +143,7 @@ function BillingSection({ schoolId }) {
       </div>
       <div className="mt-4 flex items-center justify-between rounded-lg border bg-card px-4 py-3">
         <p className="text-sm text-muted-foreground">{selectedRecords.length} billing month{selectedRecords.length === 1 ? "" : "s"} selected · {formatCurrency(selectedTotal)} MMK</p>
+
         <Button disabled={!selectedRecords.length} onClick={() => setFormRecords(selectedRecords)}>
           Generate Invoice{selectedRecords.length > 1 ? " (Consolidated)" : ""}
         </Button>

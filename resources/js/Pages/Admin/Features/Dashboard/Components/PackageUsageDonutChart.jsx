@@ -11,24 +11,28 @@ import {
 
 import ChartCard from "./ChartCard";
 import ChartTooltip from "../../../Components/Ui/ChartTooltip";
+import { contracts } from "../../../Database/contracts";
+import { packages } from "../../../Database/packages";
 
-const chartData = [
-  { name: "Starter", value: 45, color: "rgb(var(--chart-1))" },
-  { name: "Pro", value: 30, color: "rgb(var(--chart-2))" },
-  { name: "Business", value: 18, color: "rgb(var(--chart-3))" },
-  { name: "Enterprise", value: 7, color: "rgb(var(--chart-4))" },
+const COLORS = [
+  "rgb(var(--chart-1))",
+  "rgb(var(--chart-2))",
+  "rgb(var(--chart-3))",
+  "rgb(var(--chart-4))",
 ];
 
-const totalPackages = chartData.reduce(
-  (sum, item) => sum + item.value,
-  0
-);
-
 export default function PackageUsageDonutChart() {
+  const chartData = packages.map((item, index) => ({
+    name: item.name,
+    value: contracts.filter((contract) => Number(contract.package_id) === Number(item.id)).length,
+    color: COLORS[index % COLORS.length],
+  }));
+  const totalContracts = chartData.reduce((sum, item) => sum + item.value, 0);
+
   return (
     <ChartCard
       title="Package Distribution"
-      description="Package distribution across contracted schools"
+      description="Contracts by package"
     >
       <PieChart margin={{ top: 5, right: 5, bottom: 5, left: 5 }}>
         <Pie
@@ -70,7 +74,7 @@ export default function PackageUsageDonutChart() {
           fontSize={24}
           fontWeight={700}
         >
-          {totalPackages}
+          {totalContracts}
         </text>
 
         <text
@@ -82,7 +86,7 @@ export default function PackageUsageDonutChart() {
           opacity={0.55}
           fontSize={11}
         >
-          Packages
+          Contracts
         </text>
       </PieChart>
     </ChartCard>
