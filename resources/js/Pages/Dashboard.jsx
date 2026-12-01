@@ -5,25 +5,6 @@ import Layout from "../Layouts/Layout"
 
 const modules = [
   {
-    id: 'inventory',
-    title: 'Inventory System',
-    status: 'buy',
-    icon: LuPackage,
-    href: route('inventory'),
-    features: [
-      'Stock Tracking',
-      'Product / Category',
-      'Supplier Management',
-      'Stock Alert',
-      'Multi Warehouse / Branch',
-      'Stock Transfer',
-      'Stock Adjustment',
-      'Barcode / Batch / Expiry Date',
-      'Purchase Order',
-      'Stock Count (Stocktake)',
-    ],
-  },
-  {
     id: 'hr',
     title: 'HR System',
     status: 'not_buy',
