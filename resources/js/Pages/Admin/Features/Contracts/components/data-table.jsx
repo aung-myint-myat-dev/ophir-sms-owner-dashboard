@@ -26,8 +26,9 @@ import { formatDate } from "../../../lib/utils";
 import { packageName, schoolName } from "../libs/utils";
 
 import ContractStatusBadge from "./contract-status-badge";
+import { GrDocumentMissing } from "react-icons/gr";
 
-function ContractActions({ contract, onView, onEdit, onDelete, onPrint }) {
+function ContractActions({ contract, onView, onEdit, onDelete, onPrint, onCancel }) {
   return (
     <DropdownMenu
       align="right"
@@ -80,6 +81,17 @@ function ContractActions({ contract, onView, onEdit, onDelete, onPrint }) {
         <BiTrash size={16} aria-hidden="true" />
         Delete Contract
       </DropdownMenuItem>
+
+      {contract.status === "active" && (
+        <DropdownMenuItem
+          onClick={() => onCancel(contract)}
+          variant="destructive"
+          role="menuitem"
+        >
+          <GrDocumentMissing size={16} aria-hidden="true" />
+          Cancel Contract
+        </DropdownMenuItem>
+      )}
     </DropdownMenu>
   );
 }
@@ -111,6 +123,7 @@ function ContractRow({
   onEdit,
   onDelete,
   onPrint,
+  onCancel,
 }) {
   return (
     <TableRow>
@@ -148,6 +161,7 @@ function ContractRow({
           onEdit={onEdit}
           onDelete={onDelete}
           onPrint={onPrint}
+          onCancel={onCancel}
         />
       </TableCell>
     </TableRow>
@@ -173,6 +187,7 @@ export default function DataTable({
   onView,
   onEdit,
   onDelete,
+  onCancel,
   onPrint,
 }) {
   if (loading) {
@@ -204,6 +219,7 @@ export default function DataTable({
               onEdit={onEdit}
               onDelete={onDelete}
               onPrint={onPrint}
+              onCancel={onCancel}
             />
           ))
         ) : (

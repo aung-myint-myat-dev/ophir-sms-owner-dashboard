@@ -16,7 +16,7 @@ export default function Stat({ stat }) {
   return (
     <Link
       href={stat.href}
-      className="flex min-h-28 w-full flex-col justify-between rounded-lg border border-border bg-card p-3.5 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-4"
+      className="flex min-h-28 w-full flex-col justify-between rounded-xl border border-border bg-card p-3.5 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-4"
     >
       <div className="flex items-center justify-between">
         <p className="text-xs font-medium tracking-wide text-muted-foreground">

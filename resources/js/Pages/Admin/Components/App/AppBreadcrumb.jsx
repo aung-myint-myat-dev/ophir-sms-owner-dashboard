@@ -14,13 +14,13 @@ export default function AppBreadcrumb() {
 
           <div key={index} className="flex gap-1 items-center">
             {index > 0 && (
-              <BiChevronRight className="text-muted-foreground" />
+              <BiChevronRight className="text-primary-foreground" />
             )}
 
             {isLastIndex ? (
-              <p className="text-sm font-bold text-primary">{item.label}</p>
+              <p className="text-sm font-bold text-primary-foreground">{item.label}</p>
             ) : (
-              <Link href={item.href ?? '/admin/dashboard'} className={`text-sm font-bold text-muted-foreground hover:text-primary transition-colors`}>{item.label}</Link>
+              <Link href={item.href ?? '/admin/dashboard'} className={`text-sm font-bold text-primary-foreground transition-colors`}>{item.label}</Link>
             )}
           </div>
 

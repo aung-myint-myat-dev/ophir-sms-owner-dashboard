@@ -3,12 +3,17 @@ import { toast } from "react-toastify";
 import useDeleteConfirmation from "../../../Hooks/use-delete-confirmation";
 import { all, destroy } from "../api/api";
 import { schoolName } from "../libs/utils";
+import { cancelContractAndCreateInvoice } from "../../Invoices/api/invoice-api";
+import { router } from "@inertiajs/react";
+import { route } from "ziggy-js";
 
 export default function useList() {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [filteredStatus, setFilteredStatus] = useState("all");
+  const [cancelContract, setCancelContract] = useState(null);
+  const [cancelling, setCancelling] = useState(false);
 
   const deleteConfirmation = useDeleteConfirmation();
 
@@ -44,6 +49,21 @@ export default function useList() {
     });
   };
 
+  const confirmCancellation = async () => {
+    if (!cancelContract || cancelling) return;
+    setCancelling(true);
+    try {
+      const invoiceId = await cancelContractAndCreateInvoice(cancelContract.id);
+      toast.success("Contract cancelled and invoice generated.");
+      setContractToCancel(null);
+      router.visit(route("admin.invoices.view", invoiceId));
+    } catch (error) {
+      toast.error(error.message ?? "Failed to cancel contract.");
+    } finally {
+      setCancelling(false);
+    }
+  };
+
   useEffect(() => {
     const timer = setTimeout(() => {
       fetchData();
@@ -59,6 +79,10 @@ export default function useList() {
     setSearch,
     filteredStatus,
     setFilteredStatus,
+    cancelContract,
+    setCancelContract,
+    cancelling,
+    confirmCancellation,
     refetch: fetchData,
     handleDelete,
   };

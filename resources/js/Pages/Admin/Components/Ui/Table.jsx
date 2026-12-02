@@ -6,7 +6,7 @@ export function Table({
   ...props
 }) {
   return (
-    <div className="w-full overflow-x-auto rounded-lg border border-border bg-card shadow-xs">
+    <div className="w-full overflow-x-auto rounded-xl border border-border bg-card shadow-xs">
       <table
         className={cn(
           "w-full border-collapse text-left text-sm",
@@ -65,12 +65,15 @@ export function TableRowHeader({
 export function TableHead({
   className,
   children,
+  fixed,
   ...props
 }) {
   return (
     <th
       className={cn(
         "h-[46px] px-4 text-sm font-semibold tracking-wider text-muted-foreground",
+        fixed === "left" && "sticky left-0 z-20 bg-muted/40",
+        fixed === "right" && "sticky right-0 z-20 bg-muted/40",
         className
       )}
       {...props}
@@ -101,12 +104,15 @@ export function TableRow({
 export function TableCell({
   className,
   children,
+  fixed,
   ...props
 }) {
   return (
     <td
       className={cn(
         "h-[46px] px-4 text-base text-card-foreground",
+        fixed === "left" && "sticky left-0 z-10 bg-card",
+        fixed === "right" && "sticky right-0 z-10 bg-card",
         className
       )}
       {...props}

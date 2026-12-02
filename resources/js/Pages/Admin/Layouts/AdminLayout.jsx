@@ -29,8 +29,8 @@ export default function AdminLayout({ children }) {
                 <Sidebar />
               </div>
 
-              <main ref={mainRef} className="relative min-h-0 min-w-0 flex-1 overflow-y-auto shadow-sm border border-border rounded-xl hide-scrollbar bg-card">
-                <div className="p-2 bg-card/50 backdrop-blur-xl sticky top-0 left-0 w-full z-50">
+              <main ref={mainRef} className="relative min-h-0 min-w-0 flex-1 overflow-y-auto shadow-sm border border-border rounded-[28px] hide-scrollbar bg-card">
+                <div className="p-4 bg-card/50 backdrop-blur-xl sticky top-0 left-0 w-full z-50">
                   <Navbar />
                 </div>
                 <div className="p-4">

@@ -9,13 +9,6 @@ export default {
         "./resources/**/*.jsx",
         "./resources/**/*.vue",
     ],
-    // theme: {
-    //     extend: {
-    //         fontFamily: {
-    //             sans: ['Figtree', ...defaultTheme.fontFamily.sans],
-    //         },
-    //     },
-    // },
     theme: {
         extend: {
             fontFamily: {

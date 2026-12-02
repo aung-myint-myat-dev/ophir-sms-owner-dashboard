@@ -3,7 +3,6 @@ import { router } from "@inertiajs/react";
 import { route } from "ziggy-js";
 import Badge from "../../../Components/Ui/Badge";
 import Button from "../../../Components/Ui/Button";
-import Card from "../../../Components/Ui/Card";
 import Select, { SelectOption } from "../../../Components/Ui/Select";
 import { Table, TableActionButton, TableActionButtonGroup, TableBody, TableCell, TableHead, TableHeader, TableRow, TableRowHeader } from "../../../Components/Ui/Table";
 import { formatCurrency, formatDate } from "../../../lib/utils";
@@ -25,6 +24,7 @@ const latestBySignedDate = (items) => [...items].sort((a, b) =>
 function ContractSection({ schoolId, schoolName }) {
   const [contractToCancel, setContractToCancel] = useState(null);
   const [cancelling, setCancelling] = useState(false);
+
   const schoolContracts = useMemo(() => contracts
     .filter((item) => Number(item.school_id) === Number(schoolId))
     .sort((a, b) => String(b.signed_date ?? b.start_date).localeCompare(String(a.signed_date ?? a.start_date))), [schoolId]);

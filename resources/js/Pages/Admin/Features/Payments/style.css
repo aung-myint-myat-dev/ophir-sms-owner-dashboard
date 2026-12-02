@@ -1,0 +1,30 @@
+.payment-table td:nth-child(1),
+.payment-table th:nth-child(1) {
+  background-color: rgb(255, 255, 255);
+  position: sticky;
+  z-index: 5;
+  left: 0;
+  width: 150px;
+}
+
+.payment-table {
+  border-collapse: collapse;
+  table-layout: auto;
+  width: 100%;
+}
+
+.payment-table td:nth-child(2),
+.payment-table th:nth-child(2) {
+  background-color: rgb(255, 255, 255);
+  position: sticky;
+  z-index: 5;
+  left: 150px;
+}
+
+.payment-table th:last-child,
+.payment-table td:last-child {
+  background-color: rgb(255, 255, 255);
+  position: sticky;
+  z-index: 5;
+  right: 0;
+}
