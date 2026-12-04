@@ -53,12 +53,16 @@ export default function Create({ isOpen, onClose, onSuccess }) {
           <Input id="name" name="name" value={form.name} onChange={(e) => handleChange(e, setForm)} placeholder="Enter name." />
         </Field>
 
-        <Field label="Username" htmlFor="username" required error={errors.username}>
-          <Input id="username" name="username" value={form.username} onChange={(e) => handleChange(e, setForm)} placeholder="Enter username." />
-        </Field>
-
         <Field label="Email" htmlFor="email" required error={errors.email}>
           <Input id="email" name="email" type="email" value={form.email} onChange={(e) => handleChange(e, setForm)} placeholder="Enter email." />
+        </Field>
+
+        <Field label="Phone Number" htmlFor="phone_number" required error={errors.phone_number}>
+          <Input id="phone_number" name="phone_number" type="phone_number" value={form.phone_number} onChange={(e) => handleChange(e, setForm)} placeholder="Enter phone number." />
+        </Field>
+
+        <Field label="Position" htmlFor="position" required error={errors.position}>
+          <Input id="position" name="position" value={form.position} onChange={(e) => handleChange(e, setForm)} placeholder="Enter position." />
         </Field>
       </div>
     </Modal>

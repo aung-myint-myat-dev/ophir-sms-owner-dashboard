@@ -17,7 +17,8 @@ export default function useForm(id) {
       setForm({
         school_id: String(data.school_id ?? ""),
         name: data.name ?? "",
-        username: data.username ?? "",
+        phone_number: data.phone_number ?? "",
+        position: data.position ?? "",
         email: data.email ?? "",
       });
     } catch (error) {

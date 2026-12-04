@@ -44,7 +44,7 @@ export default function Edit({ id, isOpen, onClose, onSuccess }) {
     >
       <div className="space-y-4">
         <Field label="School" htmlFor="school_id" required error={errors.school_id}>
-          <Select id="school_id" name="school_id" value={form.school_id} onChange={(e) => handleChange(e, setForm)} placeholder="Select school" error={errors.school_id}>
+          <Select id="school_id" name="school_id" value={form.school_id} onChange={(e) => handleChange(e, setForm)} placeholder="Select school">
             {schools.map((school) => <SelectOption key={school.id} value={school.id}>{school.name}</SelectOption>)}
           </Select>
         </Field>
@@ -53,12 +53,16 @@ export default function Edit({ id, isOpen, onClose, onSuccess }) {
           <Input id="name" name="name" value={form.name} onChange={(e) => handleChange(e, setForm)} placeholder="Enter name." />
         </Field>
 
-        <Field label="Username" htmlFor="username" required error={errors.username}>
-          <Input id="username" name="username" value={form.username} onChange={(e) => handleChange(e, setForm)} placeholder="Enter username." />
-        </Field>
-
         <Field label="Email" htmlFor="email" required error={errors.email}>
           <Input id="email" name="email" type="email" value={form.email} onChange={(e) => handleChange(e, setForm)} placeholder="Enter email." />
+        </Field>
+
+        <Field label="Phone Number" htmlFor="phone_number" required error={errors.phone_number}>
+          <Input id="phone_number" name="phone_number" type="phone_number" value={form.phone_number} onChange={(e) => handleChange(e, setForm)} placeholder="Enter phone number." />
+        </Field>
+
+        <Field label="Position" htmlFor="position" required error={errors.position}>
+          <Input id="position" name="position" value={form.position} onChange={(e) => handleChange(e, setForm)} placeholder="Enter position." />
         </Field>
       </div>
     </Modal>

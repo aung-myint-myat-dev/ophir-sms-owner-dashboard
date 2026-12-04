@@ -10,7 +10,7 @@ const CONTRACT_DETAILS = [
     key: "end_date",
   },
   {
-    label: "Number of Students",
+    label: "Maximum Students Limit",
     key: "number_of_student",
     format: "number",
   },

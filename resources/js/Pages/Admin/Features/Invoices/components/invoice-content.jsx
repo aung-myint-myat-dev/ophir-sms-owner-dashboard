@@ -81,12 +81,6 @@ export default function InvoiceContent({
         </div>
       </div>
 
-      {invoice.contract_id && <div className="mb-5 rounded border border-gray-300 px-3 py-2 text-xs">
-        <p className="font-bold uppercase tracking-wider text-gray-500">Contract Reference</p>
-        <p className="mt-1 font-semibold">Contract #{invoice.contract_id}</p>
-        {(invoice.contract_start_date || invoice.contract_end_date) && <p className="mt-1 text-gray-500">Term: {invoice.contract_start_date ?? "—"} – {invoice.contract_end_date ?? "—"}</p>}
-      </div>}
-
       {/* ITEMS TABLE */}
       <table className="w-full border-collapse text-left text-xs">
         <colgroup>
@@ -167,13 +161,6 @@ export default function InvoiceContent({
               {formatCurrency(invoice.total_amount)}
             </span>
           </div>
-        </div>
-      </div>
-
-      <div className="mt-5 border-t border-gray-300 pt-4  space-y-4 text-xs">
-        <div className="flex justify-between py-1">
-          <span>Total completed payments</span>
-          <span className="font-semibold">{formatCurrency(invoice.paymentSummary?.total_paid ?? 0)} MMK</span>
         </div>
       </div>
 

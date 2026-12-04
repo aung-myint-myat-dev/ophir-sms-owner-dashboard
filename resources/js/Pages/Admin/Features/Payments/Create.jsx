@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { router } from "@inertiajs/react";
 import { route } from "ziggy-js";
+
 import PageHeader from "../../Components/App/PageHeader";
 import AdminLayout from "../../Layouts/AdminLayout";
 import Card from "../../Components/Ui/Card";
@@ -8,14 +9,18 @@ import Button from "../../Components/Ui/Button";
 import Input from "../../Components/Ui/Input";
 import Textarea from "../../Components/Ui/Textarea";
 import Select, { SelectOption } from "../../Components/Ui/Select";
+
 import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
 import { formatCurrency, formatDate } from "../../lib/utils";
+
 import { PAYMENT_METHODS } from "./api/payment-api";
 import usePaymentForm from "./hooks/use-payment-form";
+import Field from "../../Components/Ui/Field";
 
 export default function Create({ invoiceId }) {
   const { setBreadcrumbs } = useBreadcurmbs();
   const form = usePaymentForm(invoiceId);
+
   const { context } = form;
   const invoice = context?.invoice;
   const school = context?.school;
@@ -23,52 +28,405 @@ export default function Create({ invoiceId }) {
   useEffect(() => {
     setBreadcrumbs([
       { label: "Invoices", href: "/admin/invoices" },
-      { label: invoice?.invoice_number ?? "Invoice", href: invoice ? `/admin/invoices/${invoice.id}` : undefined },
+      {
+        label: invoice?.invoice_number ?? "Invoice",
+        href: invoice
+          ? `/admin/invoices/${invoice.id}`
+          : undefined,
+      },
       { label: "Make a Payment" },
     ]);
+
     return () => setBreadcrumbs([]);
   }, [invoice, setBreadcrumbs]);
 
-  if (form.loading) return <p>Loading invoice…</p>;
-  if (!invoice || !school) return <Card>Invoice or school information could not be found.</Card>;
+  if (form.loading) {
+    return <p>Loading invoice…</p>;
+  }
 
-  return <>
-    <PageHeader title="Make a Payment" description={`Record a payment for invoice ${invoice.invoice_number}.`} />
-    <form onSubmit={form.submit} className="mt-6 grid gap-5 xl:grid-cols-2">
-      <Card title="Invoice Information" description="Confirm the invoice and school details before recording payment.">
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          <ReadOnly label="Invoice Number" value={invoice.invoice_number} />
-          <ReadOnly label="School Name" value={school.name} />
-          <ReadOnly label="Invoice Date" value={formatDate(invoice.issued_at)} />
-          <ReadOnly label="Due Date" value={formatDate(invoice.due_at)} />
-          <ReadOnly label="Invoice Total" value={`${formatCurrency(context.summary.invoice_total)} MMK`} />
-          <ReadOnly label="Previously Paid Amount" value={`${formatCurrency(context.summary.total_paid)} MMK`} />
-          <ReadOnly label="Pending Payment Amount" value={`${formatCurrency(context.summary.pending_payment_amount)} MMK`} />
-          <ReadOnly label="Outstanding Balance" value={`${formatCurrency(context.summary.outstanding_balance)} MMK`} />
-        </div>
+  if (!invoice || !school) {
+    return (
+      <Card>
+        Invoice or school information could not be found.
       </Card>
+    );
+  }
 
-      <Card title="Payment Information" description="Enter the payment received and its reference details.">
-        {form.outstanding <= 0 ? <p className="mt-5 rounded-lg bg-muted p-4 text-sm text-muted-foreground">This invoice has no outstanding balance.</p> : <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          <FormField label="Payment Number"><Input value={form.paymentNumber} readOnly /></FormField>
-          <FormField label="Payment Date" error={form.errors.payment_date}><Input type="date" value={form.paymentDate} onChange={(event) => form.setPaymentDate(event.target.value)} /></FormField>
-          <FormField label="Payment Amount" error={form.errors.amount}><Input type="number" min="0.01" max={form.outstanding} step="0.01" value={form.amount} onChange={(event) => form.setAmount(event.target.value)} /></FormField>
-          <FormField label="Payment Type"><Input value={form.paymentType.replaceAll("_", " ")} readOnly className="capitalize" /></FormField>
-          <FormField label="Payment Method" error={form.errors.payment_method}><Select value={form.method} onChange={(event) => form.setMethod(event.target.value)}>{PAYMENT_METHODS.map((method) => <SelectOption key={method} value={method}>{method.replaceAll("_", " ")}</SelectOption>)}</Select></FormField>
-          <FormField label="Payment Status"><Select value={form.status} onChange={(event) => form.setStatus(event.target.value)}><SelectOption value="completed">Completed</SelectOption><SelectOption value="pending">Pending</SelectOption></Select></FormField>
-          <FormField label="Reference Number"><Input value={form.referenceNumber} onChange={(event) => form.setReferenceNumber(event.target.value)} placeholder="Optional transaction reference" /></FormField>
-          <FormField label="Notes"><Textarea rows={2} value={form.notes} onChange={(event) => form.setNotes(event.target.value)} placeholder="Optional payment notes" /></FormField>
-        </div>}
-        <div className="mt-6 flex justify-end gap-2">
-          <Button type="button" variant="outline" onClick={() => router.visit(route("admin.invoices.view", invoice.id))}>Cancel</Button>
-          <Button type="submit" disabled={form.saving || form.outstanding <= 0}>{form.saving ? "Recording…" : "Record Payment"}</Button>
-        </div>
-      </Card>
-    </form>
-  </>;
+  return (
+    <>
+      <PageHeader
+        title="Make a Payment"
+        description={`Record a payment for invoice ${invoice.invoice_number}.`}
+      />
+
+      <form
+        onSubmit={form.submit}
+        className="mt-6 grid gap-5 xl:grid-cols-2"
+      >
+        <Card
+          title="Invoice Information"
+          description="Confirm the invoice and school details before recording payment."
+        >
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <ReadOnly
+              label="Invoice Number"
+              value={invoice.invoice_number}
+            />
+
+            <ReadOnly
+              label="School Name"
+              value={school.name}
+            />
+
+            <ReadOnly
+              label="Invoice Date"
+              value={formatDate(invoice.issued_at)}
+            />
+
+            <ReadOnly
+              label="Due Date"
+              value={formatDate(invoice.due_at)}
+            />
+
+            <ReadOnly
+              label="Invoice Amount"
+              value={`${formatCurrency(context.summary.invoice_total)} MMK`}
+            />
+
+            <ReadOnly
+              label="Previously Paid Amount"
+              value={`${formatCurrency(context.summary.total_paid)} MMK`}
+            />
+
+            <ReadOnly
+              label="Outstanding Balance"
+              value={`${formatCurrency(context.summary.outstanding_balance)} MMK`}
+            />
+          </div>
+        </Card>
+
+        <Card
+          title="Payment Information"
+          description="Enter the payment received and its reference details."
+        >
+          {form.outstanding <= 0 ? (
+            <p className="mt-5 rounded-lg bg-muted p-4 text-sm text-muted-foreground">
+              This invoice has no outstanding balance.
+            </p>
+          ) : (
+            // <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            //   <FormField label="Payment Number">
+            //     <Input
+            //       value={form.paymentNumber}
+            //       readOnly
+            //     />
+            //   </FormField>
+
+            //   <FormField
+            //     label="Payment Date"
+            //     error={form.errors.payment_date}
+            //   >
+            //     <Input
+            //       type="date"
+            //       value={form.paymentDate}
+            //       onChange={(event) =>
+            //         form.setPaymentDate(event.target.value)
+            //       }
+            //     />
+            //   </FormField>
+
+            //   <FormField
+            //     label="Payment Amount"
+            //     error={form.errors.amount}
+            //   >
+            //     <Input
+            //       type="number"
+            //       min="0.01"
+            //       max={form.outstanding}
+            //       step="0.01"
+            //       value={form.amount}
+            //       onChange={(event) =>
+            //         form.setAmount(event.target.value)
+            //       }
+            //     />
+            //   </FormField>
+
+            //   <FormField label="Payment Type">
+            //     <Input
+            //       value={form.paymentType.replaceAll(
+            //         "_",
+            //         " ",
+            //       )}
+            //       readOnly
+            //       className="capitalize"
+            //     />
+            //   </FormField>
+
+            //   <FormField
+            //     label="Payment Method"
+            //     error={form.errors.payment_method}
+            //   >
+            //     <Select
+            //       value={form.method}
+            //       onChange={(event) =>
+            //         form.setMethod(event.target.value)
+            //       }
+            //     >
+            //       {PAYMENT_METHODS.map((method) => (
+            //         <SelectOption
+            //           key={method}
+            //           value={method}
+            //         >
+            //           {method.replaceAll("_", " ")}
+            //         </SelectOption>
+            //       ))}
+            //     </Select>
+            //   </FormField>
+
+            //   <FormField label="Payment Status">
+            //     <Select
+            //       value={form.status}
+            //       onChange={(event) =>
+            //         form.setStatus(event.target.value)
+            //       }
+            //     >
+            //       <SelectOption value="completed">
+            //         Completed
+            //       </SelectOption>
+
+            //       <SelectOption value="pending">
+            //         Pending
+            //       </SelectOption>
+            //     </Select>
+            //   </FormField>
+
+            //   <FormField label="Reference Number">
+            //     <Input
+            //       value={form.referenceNumber}
+            //       onChange={(event) =>
+            //         form.setReferenceNumber(
+            //           event.target.value,
+            //         )
+            //       }
+            //       placeholder="Optional transaction reference"
+            //     />
+            //   </FormField>
+
+            //   <FormField label="Notes">
+            //     <Textarea
+            //       rows={2}
+            //       value={form.notes}
+            //       onChange={(event) =>
+            //         form.setNotes(event.target.value)
+            //       }
+            //       placeholder="Optional payment notes"
+            //     />
+            //   </FormField>
+            // </div>
+
+            <div className="mt-5 grid gap-4 sm:grid-cols-2">
+              <Field
+                label="Payment Number"
+                htmlFor="payment_number"
+              >
+                <Input
+                  id="payment_number"
+                  name="payment_number"
+                  value={form.paymentNumber}
+                  readOnly
+                />
+              </Field>
+
+              <Field
+                label="Payment Date"
+                htmlFor="payment_date"
+                required
+                error={form.errors.payment_date}
+              >
+                <Input
+                  id="payment_date"
+                  name="payment_date"
+                  type="date"
+                  value={form.paymentDate}
+                  onChange={(e) =>
+                    form.setPaymentDate(e.target.value)
+                  }
+                />
+              </Field>
+
+              <Field
+                label="Payment Amount"
+                htmlFor="amount"
+                required
+                error={form.errors.amount}
+              >
+                <Input
+                  id="amount"
+                  name="amount"
+                  type="number"
+                  min="0.01"
+                  max={form.outstanding}
+                  step="0.01"
+                  value={form.amount}
+                  onChange={(e) =>
+                    form.setAmount(e.target.value)
+                  }
+                />
+              </Field>
+
+              <Field
+                label="Payment Type"
+                htmlFor="payment_type"
+              >
+                <Input
+                  id="payment_type"
+                  name="payment_type"
+                  value={form.paymentType.replaceAll("_", " ")}
+                  readOnly
+                  className="capitalize"
+                />
+              </Field>
+
+              <Field
+                label="Payment Method"
+                htmlFor="payment_method"
+                required
+                error={form.errors.payment_method}
+              >
+                <Select
+                  id="payment_method"
+                  name="payment_method"
+                  value={form.method}
+                  onChange={(e) =>
+                    form.setMethod(e.target.value)
+                  }
+                >
+                  {PAYMENT_METHODS.map((method) => (
+                    <SelectOption key={method} value={method}>
+                      {method.replaceAll("_", " ")}
+                    </SelectOption>
+                  ))}
+                </Select>
+              </Field>
+
+              <Field
+                label="Payment Status"
+                htmlFor="status"
+                required
+              >
+                <Select
+                  id="status"
+                  name="status"
+                  value={form.status}
+                  onChange={(e) =>
+                    form.setStatus(e.target.value)
+                  }
+                >
+                  <SelectOption value="completed">
+                    Completed
+                  </SelectOption>
+
+                  <SelectOption value="pending">
+                    Pending
+                  </SelectOption>
+                </Select>
+              </Field>
+
+              <Field
+                label="Reference Number"
+                htmlFor="reference_number"
+                className="col-span-2"
+              >
+                <Input
+                  id="reference_number"
+                  name="reference_number"
+                  value={form.referenceNumber}
+                  onChange={(e) =>
+                    form.setReferenceNumber(e.target.value)
+                  }
+                  placeholder="Optional transaction reference"
+                />
+              </Field>
+
+              <Field
+                label="Notes"
+                htmlFor="notes"
+                className="col-span-2"
+              >
+                <Textarea
+                  id="notes"
+                  name="notes"
+                  rows={2}
+                  value={form.notes}
+                  onChange={(e) =>
+                    form.setNotes(e.target.value)
+                  }
+                  placeholder="Optional payment notes"
+                />
+              </Field>
+            </div>
+          )}
+
+          <div className="mt-6 flex justify-end gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() =>
+                router.visit(
+                  route("admin.invoices.view", invoice.id),
+                )
+              }
+            >
+              Cancel
+            </Button>
+
+            <Button
+              type="submit"
+              disabled={
+                form.saving || form.outstanding <= 0
+              }
+            >
+              {form.saving
+                ? "Recording…"
+                : "Record Payment"}
+            </Button>
+          </div>
+        </Card>
+      </form>
+    </>
+  );
 }
 
-function ReadOnly({ label, value }) { return <div className="space-y-1"><p className="text-xs font-medium text-muted-foreground">{label}</p><p className="min-h-10 rounded-lg border bg-muted/30 px-3 py-2 text-sm">{value || "—"}</p></div>; }
-function FormField({ label, error, children }) { return <label className="block space-y-1"><span className="text-xs font-medium text-muted-foreground">{label}</span>{children}{error && <span className="block text-xs text-destructive">{error}</span>}</label>; }
+function ReadOnly({ label, value }) {
+  return (
+    <div className="space-y-1">
+      <p className="text-xs font-medium text-muted-foreground">
+        {label}
+      </p>
+
+      <p className="min-h-10 rounded-lg border bg-muted/30 px-3 py-2 text-sm">
+        {value || "—"}
+      </p>
+    </div>
+  );
+}
+
+function FormField({ label, error, children }) {
+  return (
+    <label className="block space-y-1">
+      <span className="text-xs font-medium text-muted-foreground">
+        {label}
+      </span>
+
+      {children}
+
+      {error && (
+        <span className="block text-xs text-destructive">
+          {error}
+        </span>
+      )}
+    </label>
+  );
+}
 
 Create.layout = (page) => <AdminLayout>{page}</AdminLayout>;

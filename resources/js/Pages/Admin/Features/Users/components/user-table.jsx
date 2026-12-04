@@ -18,9 +18,9 @@ export default function UserTable({
           <TableHead className="w-[80px] text-center">No.</TableHead>
           <TableHead>School Name</TableHead>
           <TableHead>Name</TableHead>
-          <TableHead>User Name</TableHead>
           <TableHead>Phone Number</TableHead>
           <TableHead>Email</TableHead>
+          <TableHead>Position</TableHead>
           <TableHead className="text-center"> Actions </TableHead>
         </TableRowHeader>
       </TableHeader>
@@ -41,16 +41,16 @@ export default function UserTable({
                 {user.name}
               </TableCell>
 
-              <TableCell className="font-medium text-muted-foreground">
-                @{user.username}
-              </TableCell>
-
               <TableCell className="font-medium">
                 {user.phone_number}
               </TableCell>
 
               <TableCell className="font-medium">
                 {user.email}
+              </TableCell>
+
+              <TableCell className="font-medium text-muted-foreground">
+                {user.position ?? 'Manager'}
               </TableCell>
 
               <TableCell>
