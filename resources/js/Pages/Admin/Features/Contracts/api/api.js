@@ -2,6 +2,13 @@ import { contracts } from "../../../Database/contracts.js";
 import { CONTRACT_RENEWAL_NOTICE_DAYS } from "../libs/constants.js";
 
 const delay = () => new Promise((resolve) => setTimeout(resolve, 300));
+const cloneContract = (contract) => contract && ({
+  ...contract,
+  terms_and_conditions: (contract.terms_and_conditions ?? []).map((group) => ({
+    ...group,
+    items: (group.items ?? []).map((item) => ({ ...item })),
+  })),
+});
 const today = () => new Date().toISOString().slice(0, 10);
 const daysUntil = (date) => Math.floor((Date.parse(`${date}T00:00:00Z`) - Date.parse(`${today()}T00:00:00Z`)) / 86400000);
 
@@ -20,20 +27,20 @@ export async function all(searchKeyword = "", status = "all") {
       .some((value) => String(value ?? "").toLowerCase().includes(keyword))
   ).filter((contract) =>
     status === "all" || contract.status.toLowerCase() === status.toLowerCase()
-  ).map((contract) => ({ ...contract, can_renew: isRenewable(contract) }));
+  ).map((contract) => ({ ...cloneContract(contract), can_renew: isRenewable(contract) }));
 }
 
 export async function show(id) {
   await delay();
-  return contracts.find((contract) => contract.id === Number(id));
+  return cloneContract(contracts.find((contract) => contract.id === Number(id)));
 }
 
 export async function store(data) {
   await delay();
   const nextId = contracts.reduce((max, contract) => Math.max(max, Number(contract.id) || 0), 0) + 1;
-  const contract = { previous_contract_id: null, billing_cycle_months: 1, ...data, id: nextId };
+  const contract = cloneContract({ previous_contract_id: null, billing_cycle_months: 1, ...data, id: nextId });
   contracts.push(contract);
-  return contract;
+  return cloneContract(contract);
 }
 
 export async function renewContract(contractId, payload) {
@@ -51,6 +58,7 @@ export async function renewContract(contractId, payload) {
   const status = payload.start_date > today() ? "pending" : payload.end_date < today() ? "expired" : "active";
   const renewed = {
     ...payload,
+    terms_and_conditions: payload.terms_and_conditions ?? cloneContract(previous).terms_and_conditions,
     id: nextId,
     package_id: previous.package_id,
     school_id: previous.school_id,
@@ -61,7 +69,7 @@ export async function renewContract(contractId, payload) {
   contracts.push(renewed);
 
   if (previous.end_date < today()) previous.status = "expired";
-  return renewed;
+  return cloneContract(renewed);
 }
 
 export async function renewalHistory(contractId) {
@@ -78,8 +86,8 @@ export async function update(id, data) {
   await delay();
   const index = contracts.findIndex((contract) => contract.id === Number(id));
   if (index === -1) throw new Error("Resource not found.");
-  contracts[index] = { ...contracts[index], ...data, id: Number(id) };
-  return contracts[index];
+  contracts[index] = cloneContract({ ...contracts[index], ...data, id: Number(id) });
+  return cloneContract(contracts[index]);
 }
 
 export async function destroy(id) {

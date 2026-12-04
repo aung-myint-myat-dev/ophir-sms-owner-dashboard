@@ -82,6 +82,34 @@ function ContractInformation({ contract }) {
   );
 }
 
+function ContractTerms({ groups = [] }) {
+  const sections = groups.map((group) => ({
+    ...group,
+    items: (group?.items ?? []).filter((item) => item?.content?.trim()),
+  })).filter((group) => group.items.length > 0);
+
+  return (
+    <Card title="Terms & Conditions" description="Terms included in this contract.">
+      {sections.length > 0 ? (
+        <div className="mt-5 space-y-5">
+          {sections.map((group, index) => (
+            <section key={group.id ?? `${group.title}-${index}`} className="min-w-0">
+              {group.title?.trim() && <h3 className="mb-2 text-base font-semibold">{group.title}</h3>}
+              <ol className="list-decimal space-y-2 pl-6 text-sm leading-relaxed text-foreground">
+                {group.items.map((item, itemIndex) => (
+                  <li key={item.id ?? itemIndex} className="break-words whitespace-pre-wrap">{item.content}</li>
+                ))}
+              </ol>
+            </section>
+          ))}
+        </div>
+      ) : (
+        <p className="mt-5 text-sm text-muted-foreground">No terms and conditions have been added to this contract.</p>
+      )}
+    </Card>
+  );
+}
+
 function HistoryItem({ contract, role, isCurrent }) {
   const totalAmount = getTotalAmount(contract);
 
@@ -278,6 +306,8 @@ export default function View({ id }) {
         ) : contract ? (
           <>
             <ContractInformation contract={contract} />
+
+            <ContractTerms groups={contract.terms_and_conditions} />
 
             <ContractHistory
               history={history}

@@ -1,5 +1,8 @@
+import AdminLayout from "../../Layouts/AdminLayout";
 import ContractForm from "./components/contract-form";
 
-export default function Create({ isOpen, onClose, onSuccess }) {
-  return <ContractForm isOpen={isOpen} onClose={onClose} onSuccess={onSuccess} />;
+export default function Create() {
+  return <ContractForm />;
 }
+
+Create.layout = (page) => <AdminLayout>{page}</AdminLayout>;

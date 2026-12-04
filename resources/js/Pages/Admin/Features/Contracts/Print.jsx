@@ -25,8 +25,7 @@ export default function Print({ id }) {
         .contract-print-area, .contract-print-area * { visibility: visible !important; }
         .contract-print-area { position: relative !important; display: block !important; width: ${size.widthMm}mm !important; min-height: 0 !important; height: auto !important; max-height: none !important; margin: 0 auto !important; padding: ${size.printPadding} !important; border: none !important; border-radius: 0 !important; box-shadow: none !important; overflow: visible !important; background: white !important; box-sizing: border-box !important; }
         .contract-print-area * { box-sizing: border-box !important; }
-        .contract-signatures, .contract-signature-block { break-inside: avoid !important; page-break-inside: avoid !important; }
-        .contract-print-area { break-inside: avoid; }
+        .contract-signatures, .contract-signature-block, .contract-term-item { break-inside: avoid !important; page-break-inside: avoid !important; }
         .no-print { display: none !important; }
       }
     `;

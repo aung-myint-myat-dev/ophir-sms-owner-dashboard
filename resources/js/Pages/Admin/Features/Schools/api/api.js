@@ -1,4 +1,5 @@
 import { schools } from "../../../Database/schools";
+import { users } from "../../../Database/users";
 
 export async function all(searchKeyword = "") {
   await new Promise((resolve) => setTimeout(resolve, 300)); // Remove when call real api request.
@@ -11,13 +12,15 @@ export async function all(searchKeyword = "") {
 }
 
 export async function show(id) {
-  await new Promise((resolve) => setTimeout(resolve, 300)); // Remove when call real api request.
+  await new Promise((resolve) => setTimeout(resolve, 300));
 
-  /**
-   * Implement api request here.
-   */
+  const school = schools.find((school) => school.id === id);
 
-  return schools.find((school) => school.id === id)
+  if (!school) return null;
+
+  school.user = users.find((user) => user.school_id === id) ?? null;
+
+  return school;
 }
 
 export async function store(data) {

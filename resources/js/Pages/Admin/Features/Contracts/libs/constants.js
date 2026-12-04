@@ -9,6 +9,7 @@ export const EMPTY_CONTRACT_FORM = {
   cancellation_fee: "",
   note: "",
   status: "active",
+  terms_and_conditions: [],
 };
 
 export const EMPTY_CONTRACT_FORM_ERROR = Object.fromEntries(

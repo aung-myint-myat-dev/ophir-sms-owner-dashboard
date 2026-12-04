@@ -11,13 +11,15 @@ import { validateForm } from "../libs/validation";
 
 const isEditMode = (id) => id !== undefined && id !== null;
 
-const formatFormData = (data) =>
-  Object.fromEntries(
-    Object.keys(EMPTY_CONTRACT_FORM).map((key) => [
-      key,
-      data[key] ?? "",
-    ])
-  );
+const formatFormData = (data) => ({
+  ...Object.fromEntries(
+    Object.keys(EMPTY_CONTRACT_FORM).map((key) => [key, data[key] ?? ""])
+  ),
+  terms_and_conditions: (data.terms_and_conditions ?? []).map((group) => ({
+    ...group,
+    items: (group.items ?? []).map((item) => ({ ...item })),
+  })),
+});
 
 const formatSubmitData = (form) =>
   Object.fromEntries(
@@ -87,10 +89,11 @@ export default function useForm(id) {
     try {
       const data = formatSubmitData(form);
 
+      let savedContract;
       if (isEdit) {
-        await update(id, data);
+        savedContract = await update(id, data);
       } else {
-        await store(data);
+        savedContract = await store(data);
       }
 
       toast.success(
@@ -101,7 +104,7 @@ export default function useForm(id) {
         await onSuccess();
       }
 
-      return true;
+      return savedContract;
     } catch (error) {
       console.error(error);
 

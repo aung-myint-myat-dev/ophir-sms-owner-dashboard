@@ -1,3 +1,45 @@
+const createTermsAndConditions = () => [
+  {
+    id: 1,
+    title: "Payment Related",
+    items: [
+      { id: 1, content: "The school shall make payments according to the agreed billing cycle and payment schedule." },
+      { id: 2, content: "Invoices are payable within the payment period stated on each invoice." },
+    ],
+  },
+  {
+    id: 2,
+    title: "Software Usage",
+    items: [
+      { id: 1, content: "The school shall use the software only for its intended educational and administrative purposes." },
+      { id: 2, content: "The school shall not copy, resell, reverse engineer, or attempt to disrupt the software or its services." },
+    ],
+  },
+  {
+    id: 3,
+    title: "Account and Data Management",
+    items: [
+      { id: 1, content: "The school is responsible for assigning authorized users and keeping account credentials confidential." },
+      { id: 2, content: "The school shall keep student and staff information accurate and ensure its users handle that information in accordance with applicable privacy requirements." },
+    ],
+  },
+  {
+    id: 4,
+    title: "Support and Maintenance",
+    items: [
+      { id: 1, content: "The provider will offer reasonable technical support and perform maintenance intended to keep the service secure and available." },
+    ],
+  },
+  {
+    id: 5,
+    title: "Contract Renewal and Termination",
+    items: [
+      { id: 1, content: "Renewal terms, including pricing and service period, must be agreed by both parties before the current contract expires." },
+      { id: 2, content: "Either party may request termination by providing written notice in accordance with this agreement; applicable outstanding fees remain payable." },
+    ],
+  },
+];
+
 export const contracts = [
   {
     id: 1,
@@ -14,6 +56,7 @@ export const contracts = [
     cancellation_fee: 150000,
     note: "Includes onboarding and staff training.",
     status: "active",
+    terms_and_conditions: createTermsAndConditions(),
   },
   {
     id: 2,
@@ -30,6 +73,7 @@ export const contracts = [
     cancellation_fee: 100000,
     note: "Annual agreement, payable quarterly.",
     status: "active",
+    terms_and_conditions: createTermsAndConditions(),
   },
   {
     id: 3,
@@ -46,6 +90,7 @@ export const contracts = [
     cancellation_fee: 200000,
     note: "Renewal discussion scheduled before expiry.",
     status: "expired",
+    terms_and_conditions: createTermsAndConditions(),
   },
   {
     id: 4,
@@ -62,5 +107,6 @@ export const contracts = [
     cancellation_fee: 200000,
     note: "Renewed from contract #3 for five months.",
     status: "expired",
+    terms_and_conditions: createTermsAndConditions(),
   },
 ];

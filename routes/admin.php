@@ -26,6 +26,14 @@ Route::prefix('admin')->group(function () {
         return Inertia::render('Admin/Features/Contracts/Index');
     })->name('admin.contracts');
 
+    Route::get('contracts/create', function () {
+        return Inertia::render('Admin/Features/Contracts/Create');
+    })->name('admin.contracts.create');
+
+    Route::get('contracts/{id}/edit', function (string $id) {
+        return Inertia::render('Admin/Features/Contracts/Edit', ['id' => $id]);
+    })->name('admin.contracts.edit');
+
     Route::get('contracts/{id}/print', function (string $id) {
         return Inertia::render('Admin/Features/Contracts/Print', ['id' => $id]);
     })->name('admin.contracts.print');

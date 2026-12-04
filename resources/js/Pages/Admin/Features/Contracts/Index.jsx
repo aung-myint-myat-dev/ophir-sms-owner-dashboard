@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { router } from "@inertiajs/react";
 import { BiPlus, BiSearch } from "react-icons/bi";
 
@@ -11,8 +11,6 @@ import useBreadcurmbs from "../../Hooks/use-breadcrumbs";
 
 import useList from "./hooks/use-list";
 import DataTable from "./components/data-table";
-import Create from "./Create";
-import Edit from "./Edit";
 import { CONTRACT_STATUSES } from "./libs/constants";
 import Modal from "../../Components/Ui/Modal";
 import { formatCurrency, formatDate } from "../../lib/utils";
@@ -32,11 +30,7 @@ export default function Index() {
     cancelling,
     confirmCancellation,
     handleDelete,
-    refetch,
   } = useList();
-
-  const [showCreateForm, setShowCreateForm] = useState(false);
-  const [editingContractId, setEditingContractId] = useState(null);
 
   useEffect(() => {
     setBreadcrumbs([{ label: "Contracts" }]);
@@ -50,16 +44,6 @@ export default function Index() {
 
   const handlePrint = (id) => {
     router.visit(`/admin/contracts/${id}/print`);
-  };
-
-  const handleCreateSuccess = async () => {
-    await refetch();
-    setShowCreateForm(false);
-  };
-
-  const handleEditSuccess = async () => {
-    await refetch();
-    setEditingContractId(null);
   };
 
   const handleStatusChange = (event) => {
@@ -112,7 +96,7 @@ export default function Index() {
 
           <Button
             icon={BiPlus}
-            onClick={() => setShowCreateForm(true)}
+            onClick={() => router.visit("/admin/contracts/create")}
           >
             Add Contract
           </Button>
@@ -123,28 +107,11 @@ export default function Index() {
           loading={loading}
           onView={handleView}
           onPrint={handlePrint}
-          onEdit={setEditingContractId}
+          onEdit={(id) => router.visit(`/admin/contracts/${id}/edit`)}
           onCancel={handleCancelContract}
           onDelete={handleDelete}
         />
       </div>
-
-      {showCreateForm && (
-        <Create
-          isOpen
-          onClose={() => setShowCreateForm(false)}
-          onSuccess={handleCreateSuccess}
-        />
-      )}
-
-      {editingContractId !== null && (
-        <Edit
-          id={editingContractId}
-          isOpen
-          onClose={() => setEditingContractId(null)}
-          onSuccess={handleEditSuccess}
-        />
-      )}
 
       {cancelContract !== null && (
         <Modal

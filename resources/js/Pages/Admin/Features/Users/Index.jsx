@@ -11,6 +11,7 @@ import Create from "./Create";
 import Edit from "./Edit";
 import useUserDetail from "./hooks/use-user-detail";
 import View from "./View";
+import PasswordConfirmationModal from "./components/password-confirmation-modal";
 
 export default function Index() {
   const { setBreadcrumbs } = useBreadcurmbs()
@@ -26,6 +27,8 @@ export default function Index() {
 
   const [showCreateForm, setShowCreateForm] = useState(false)
   const [editingUserId, setEditingUserId] = useState(null)
+  const [passwordAction, setPasswordAction] = useState(null)
+  const [pendingUserAction, setPendingUserAction] = useState(null)
   const {
     selectedUserId,
     selectedUser,
@@ -35,6 +38,23 @@ export default function Index() {
     openUser,
     closeModal,
   } = useUserDetail()
+
+  const requestPasswordConfirmation = (action, callback) => {
+    setPendingUserAction(() => callback)
+    setPasswordAction(action)
+  }
+
+  const handlePasswordVerified = () => {
+    const continueAction = pendingUserAction
+    setPasswordAction(null)
+    setPendingUserAction(null)
+    continueAction?.()
+  }
+
+  const closePasswordConfirmation = () => {
+    setPasswordAction(null)
+    setPendingUserAction(null)
+  }
 
   /**
    * Page breadcrumb setup
@@ -71,8 +91,8 @@ export default function Index() {
           users={users}
           loading={loading}
           onView={openUser}
-          onEdit={setEditingUserId}
-          onDelete={handleDeleteUser}
+          onEdit={(id) => requestPasswordConfirmation("edit", () => setEditingUserId(id))}
+          onDelete={(user) => requestPasswordConfirmation("delete", () => handleDeleteUser(user))}
         />
       </div>
 
@@ -96,6 +116,13 @@ export default function Index() {
         loading={viewLoading}
         notFound={viewNotFound}
         onClose={closeModal}
+      />
+
+      <PasswordConfirmationModal
+        isOpen={passwordAction !== null}
+        action={passwordAction}
+        onClose={closePasswordConfirmation}
+        onVerified={handlePasswordVerified}
       />
     </>
   )
